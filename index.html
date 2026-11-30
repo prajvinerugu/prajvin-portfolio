@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -11,9 +10,9 @@
         </script>
         <meta charset="utf-8"/>
         <meta content="width=device-width, initial-scale=1" name="viewport"/>
-        <meta content="Prajvin Erugu — data analytics, business intelligence and applied machine learning portfolio." name="description"/>
+        <meta content="Prajvin Erugu — entry-level Data Analyst portfolio featuring Python, SQL (MySQL), Microsoft Excel, Power BI, KPI dashboards and analytical reporting." name="description"/>
         <meta content="#ffffff" name="theme-color"/>
-        <title>Prajvin Erugu | Data Analytics Portfolio</title>
+        <title>Prajvin Erugu | Data Analyst Portfolio</title>
         <style>
             :root {
                 color-scheme: light;
@@ -2325,6 +2324,41 @@
                     transform: none;
                 }
             }
+
+            /* Resume-aligned project metadata and publications */
+            .project-date {
+                margin: 0 0 6px;
+                color: var(--muted);
+                font: 11px/1.5 var(--mono);
+            }
+
+            .publication-heading {
+                margin-top: 24px;
+            }
+
+            .publication-list {
+                list-style: none;
+                margin: 12px 0 0;
+                padding: 0;
+            }
+
+            .publication-list li {
+                display: grid;
+                gap: 4px;
+                padding: 12px 0;
+                border-top: 1px solid var(--line);
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .publication-list strong {
+                font-weight: 600;
+            }
+
+            .publication-list span {
+                color: var(--muted);
+                font: 11px/1.5 var(--mono);
+            }
         </style>
     </head>
     <body>
@@ -2333,7 +2367,7 @@
         <header>
             <div class="shell header-inner">
                 <a aria-label="Prajvin Erugu home" class="brand" href="#home">
-                    <svg aria-hidden="true" class="brand-mark" viewbox="0 0 40 40">
+                    <svg aria-hidden="true" class="brand-mark" viewBox="0 0 40 40">
                         <rect fill="currentColor" height="40" rx="8" width="40"></rect>
                         <path d="M9 29V11h8a5 5 0 0 1 0 10H9M31 11H24V29h7M24 20h6" fill="none" stroke="var(--mark-ink)" stroke-linecap="square" stroke-width="2.4"></path>
                     </svg>
@@ -2349,7 +2383,7 @@
                 </nav>
                 <div class="header-actions">
                     <button aria-label="Switch to dark mode" class="theme" id="theme" title="Switch theme">
-                        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+                        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path d="M20 15.5A8.6 8.6 0 0 1 8.5 4 8.6 8.6 0 1 0 20 15.5Z"></path>
                         </svg>
                     </button>
@@ -2371,12 +2405,12 @@
                 </div>
                 <div class="identity-copy">
                     <p class="identity-name">Prajvin Erugu</p>
-                    <div class="hero-role">Data Analyst · Business Intelligence</div>
+                    <div class="hero-role">Entry-level Data Analyst</div>
                     <p class="location">Hyderabad, India</p>
                     <div class="eyebrow"><span class="availability-dot"></span> Open to entry-level opportunities</div>
                     <div class="socials">
-                        <a href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 496 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg> GitHub</a>
-                        <a href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg> LinkedIn</a>
+                        <a href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 496 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg> GitHub</a>
+                        <a href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg> LinkedIn</a>
                     </div>
                     <a class="rail-email" href="mailto:prajvinerugu@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
                 </div>
@@ -2390,9 +2424,10 @@
                     <div class="hero-copy">
                         <p class="intro-label">DATA ANALYTICS / BUSINESS INTELLIGENCE</p>
                         <h1>Data analytics.<br/><span class="hero-secondary">Business intelligence.</span></h1>
-                        <p>I use Python, SQL and Power BI to explore data, build dashboards and develop predictive models. My work includes customer retention, financial risk and applied machine learning.</p>
+                        <p>I am a B.Tech graduate with hands-on project experience in Python, SQL (MySQL), Microsoft Excel and Power BI. I work with data cleaning, exploratory analysis, KPI dashboards and reporting, with projects in customer retention, financial transactions and operational reporting.</p>
                         <div class="actions">
-                            <a class="button primary" href="#projects">View projects <span>↘</span></a>
+                            <a class="button primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
+                            <a class="button outline" href="resume.pdf" download="Prajvin_Erugu_Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
                             <a class="button outline" href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
@@ -2402,21 +2437,21 @@
                         <span class="tool-title">TECHNICAL TOOLKIT</span>
                         <div class="tool-list">
                             <div class="tool">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                     <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                     <path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"></path>
                                 </svg>
                                 <span>Python</span>
                             </div>
                             <div class="tool">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                     <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                     <path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"></path>
                                 </svg>
                                 <span>SQL</span>
                             </div>
                             <div class="tool">
-                                <svg aria-hidden="true" class="icon" viewbox="0 0 32 32">
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
                                     <rect fill="#E5A900" height="28" rx="2" width="10" x="18" y="2"></rect>
                                     <rect fill="#F2C811" height="20" rx="2" width="10" x="10" y="10"></rect>
                                     <rect fill="#F8D957" height="12" rx="2" width="10" x="2" y="18"></rect>
@@ -2424,7 +2459,7 @@
                                 <span>Power BI</span>
                             </div>
                             <div class="tool">
-                                <svg aria-hidden="true" class="icon" viewbox="0 0 32 32">
+                                <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
                                     <rect fill="#21A366" height="26" rx="2" width="20" x="10" y="3"></rect>
                                     <path d="M16 9h12M16 15h12M16 21h12M22 5v22" opacity=".5" stroke="#fff"></path>
                                     <rect fill="#107C41" height="18" rx="2" width="16" x="2" y="7"></rect>
@@ -2433,7 +2468,7 @@
                                 <span>Excel</span>
                             </div>
                             <div class="tool">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                     <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                     <path d="M439.55 236.05L244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"></path>
                                 </svg>
@@ -2449,7 +2484,7 @@
                                 <p class="kicker">01 / WORK</p>
                                 <h2>Selected projects</h2>
                             </div>
-                            <p>Business reporting, exploratory analysis and applied machine learning projects.</p>
+                            <p>Five resume projects followed by additional work in data science and cyber security.</p>
                         </div>
                         <div class="filter-row">
                             <div aria-label="Filter projects" class="filters" hidden="" role="group">
@@ -2466,7 +2501,7 @@
                                 <div class="project-top">
                                     <span class="project-num">01</span>
                                     <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" viewbox="0 0 32 32">
+                                        <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
                                             <rect fill="#E5A900" height="28" rx="2" width="10" x="18" y="2"></rect>
                                             <rect fill="#F2C811" height="20" rx="2" width="10" x="10" y="10"></rect>
                                             <rect fill="#F8D957" height="12" rx="2" width="10" x="2" y="18"></rect>
@@ -2488,8 +2523,9 @@
                                 </div>
                                 <div class="project-body">
                                     <p class="featured-label">Featured project</p>
+                                    <p class="project-date">Nov 2025 · Resume project</p>
                                     <h3>Retail Customer Retention Analytics</h3>
-                                    <p class="description">Analyzed customer behavior, loyalty tiers and promotions to identify retention patterns across stores and sales channels. Built an interactive Power BI dashboard for exploring customer segments.</p>
+                                    <p class="description">Built interactive Power BI dashboards to analyze customer retention, churn, repeat purchases, loyalty tiers and promotion performance.</p>
                                     <ul aria-label="Tools" class="tags">
                                         <li>Power BI</li>
                                         <li>DAX</li>
@@ -2497,7 +2533,7 @@
                                     </ul>
                                     <details>
                                         <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Prepared and modeled retail data, created DAX measures for churn and repeat purchases, and used slicers to compare customer groups, channels and regions.</p>
+                                        <p>Cleaned and transformed data in Power Query and created DAX measures for churn rate, repeat rate and customer lifetime value (CLV).</p>
                                     </details>
                                 </div>
                             </article>
@@ -2505,7 +2541,7 @@
                                 <div class="project-top">
                                     <span class="project-num">02</span>
                                     <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                             <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                             <path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"></path>
                                         </svg>
@@ -2513,49 +2549,27 @@
                                     <span class="project-category">SQL / Data analysis</span>
                                 </div>
                                 <div class="project-body">
-                                    <h3>SQL Data Analysis</h3>
-                                    <p class="description">Used joins, subqueries, CTEs and aggregations to retrieve and summarize data for analysis and reporting.</p>
+                                    <p class="project-date">2025–2026 · Resume project</p>
+                                    <h3>SQL Data Analysis &amp; Query Optimization</h3>
+                                    <p class="description">Used joins, subqueries, CTEs and aggregations to clean, validate and summarize relational data for analytical reporting.</p>
+                                    <p class="metric">30% improvement in query execution efficiency · reported project result</p>
                                     <ul aria-label="Tools" class="tags">
                                         <li>SQL</li>
                                         <li>MySQL</li>
                                         <li>CTEs</li>
+                                        <li>Query optimization</li>
                                     </ul>
                                     <details>
                                         <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Structured queries to combine related records, calculate aggregates and prepare reporting summaries.</p>
+                                        <p>Applied SQL tuning to improve query execution efficiency and support faster analytical reporting.</p>
                                     </details>
                                 </div>
                             </article>
-                            <article class="project reveal" data-category="analytics bi">
+                            <article class="project reveal" data-category="analytics">
                                 <div class="project-top">
                                     <span class="project-num">03</span>
                                     <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM160 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm128-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm64 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM480 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Excel / Reporting</span>
-                                </div>
-                                <div class="project-body">
-                                    <h3>Tesla Social Media Analytics</h3>
-                                    <p class="description">Examined engagement, follower growth, content types and campaign performance across social media platforms.</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Excel</li>
-                                        <li>Pivot tables</li>
-                                        <li>Data cleaning</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Cleaned the dataset, calculated engagement rates and summarized platform and content performance using pivot tables.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="analytics ml">
-                                <div class="project-top">
-                                    <span class="project-num">04</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                                             <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                             <path d="M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64L0 400c0 44.2 35.8 80 80 80l400 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 416c-8.8 0-16-7.2-16-16L64 64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L240 221.3l57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z"></path>
                                         </svg>
@@ -2563,24 +2577,81 @@
                                     <span class="project-category">Python / Financial analytics</span>
                                 </div>
                                 <div class="project-body">
+                                    <p class="project-date">Mar 2026 · Resume project</p>
                                     <h3>Financial Risk Analysis</h3>
-                                    <p class="description">Explored transaction risk indicators, unusual activity and overdraft patterns using Python and visual analysis.</p>
+                                    <p class="description">Performed transaction-level EDA, data preprocessing and anomaly analysis to identify overdraft patterns and financial risk indicators.</p>
                                     <ul aria-label="Tools" class="tags">
                                         <li>Python</li>
-                                        <li>pandas</li>
+                                        <li>Pandas</li>
+                                        <li>NumPy</li>
                                         <li>EDA</li>
                                     </ul>
                                     <details>
                                         <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Examined transaction patterns and anomalies, then visualized risk-related indicators to support interpretation.</p>
+                                        <p>Created statistical summaries and visualizations to communicate suspicious transaction trends and risk patterns.</p>
+                                    </details>
+                                </div>
+                            </article>
+                            <article class="project reveal" data-category="analytics bi">
+                                <div class="project-top">
+                                    <span class="project-num">04</span>
+                                    <span class="project-icon">
+                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
+                                            <path d="M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM160 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm128-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm64 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM480 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="project-category">Excel / Reporting</span>
+                                </div>
+                                <div class="project-body">
+                                    <p class="project-date">Oct 2025 · Resume project</p>
+                                    <h3>Tesla Social Media Analytics</h3>
+                                    <p class="description">Cleaned cross-platform social media datasets and analyzed engagement rates, follower growth, content types and hashtag performance.</p>
+                                    <ul aria-label="Tools" class="tags">
+                                        <li>Excel</li>
+                                        <li>PivotTables</li>
+                                        <li>Excel formulas</li>
+                                        <li>Data cleaning</li>
+                                    </ul>
+                                    <details>
+                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
+                                        <p>Used Excel formulas, PivotTables and charts to identify high-performing platforms and support campaign reporting.</p>
+                                    </details>
+                                </div>
+                            </article>
+                            <article class="project reveal" data-category="ml security">
+                                <div class="project-top">
+                                    <span class="project-num">05</span>
+                                    <span class="project-icon">
+                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
+                                            <path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="project-category">Machine learning / Security</span>
+                                </div>
+                                <div class="project-body">
+                                    <p class="project-date">2024 · Resume project</p>
+                                    <h3>Real-Time DoS Attack Detection Tool</h3>
+                                    <p class="description">Extracted network traffic features and built ensemble classification models to detect denial-of-service (DoS) attacks.</p>
+                                    <p class="metric">94% detection accuracy · reported project result</p>
+                                    <ul aria-label="Tools" class="tags">
+                                        <li>Python</li>
+                                        <li>Scapy</li>
+                                        <li>Flask</li>
+                                        <li>Machine learning</li>
+                                    </ul>
+                                    <details>
+                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
+                                        <p>Implemented a live Flask monitoring interface with automated alerts to display detection events.</p>
                                     </details>
                                 </div>
                             </article>
                             <article class="project reveal" data-category="analytics ml">
                                 <div class="project-top">
-                                    <span class="project-num">05</span>
+                                    <span class="project-num">06</span>
                                     <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg">
+                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg">
                                             <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                             <path d="M253.3 35.1c6.1-11.8 1.5-26.3-10.2-32.4s-26.3-1.5-32.4 10.2L117.6 192 32 192c-17.7 0-32 14.3-32 32s14.3 32 32 32L83.9 463.5C91 492 116.6 512 146 512L430 512c29.4 0 55-20 62.1-48.5L544 256c17.7 0 32-14.3 32-32s-14.3-32-32-32l-85.6 0L365.3 12.9C359.2 1.2 344.7-3.4 332.9 2.7s-16.3 20.6-10.2 32.4L404.3 192l-232.6 0L253.3 35.1zM192 304l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16s16 7.2 16 16zm96-16c8.8 0 16 7.2 16 16l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16zm128 16l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16s16 7.2 16 16z"></path>
                                         </svg>
@@ -2588,6 +2659,7 @@
                                     <span class="project-category">Python / Customer analytics</span>
                                 </div>
                                 <div class="project-body">
+                                    <p class="project-date">Additional project</p>
                                     <h3>Market Basket Analysis</h3>
                                     <p class="description">Investigated product co-purchase patterns in e-commerce data to identify product associations and customer segments.</p>
                                     <ul aria-label="Tools" class="tags">
@@ -2603,35 +2675,9 @@
                             </article>
                             <article class="project reveal" data-category="ml security">
                                 <div class="project-top">
-                                    <span class="project-num">06</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Machine learning / Security</span>
-                                </div>
-                                <div class="project-body">
-                                    <h3>Real-Time DoS Attack Detection</h3>
-                                    <p class="description">Analyzed live network packets using Scapy and an ensemble machine learning model, with a Flask-Socket.IO monitoring interface.</p>
-                                    <p class="metric">94% detection accuracy · reported project result</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Python</li>
-                                        <li>Scapy</li>
-                                        <li>Flask-Socket.IO</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Extracted network traffic features, applied an ensemble classifier and displayed detection events through a real-time monitoring interface.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="ml security">
-                                <div class="project-top">
                                     <span class="project-num">07</span>
                                     <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
+                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
                                             <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                             <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0l57.4-43c23.9-59.8 79.7-103.3 146.3-109.8l13.9-10.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176 0 384c0 35.3 28.7 64 64 64l296.2 0C335.1 417.6 320 378.5 320 336c0-5.6 .3-11.1 .8-16.6l-26.4 19.8zM640 336a144 144 0 1 0 -288 0 144 144 0 1 0 288 0zm-76.7-43.3c6.2 6.2 6.2 16.4 0 22.6l-72 72c-6.2 6.2-16.4 6.2-22.6 0l-40-40c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L480 353.4l60.7-60.7c6.2-6.2 16.4-6.2 22.6 0z"></path>
                                         </svg>
@@ -2639,9 +2685,9 @@
                                     <span class="project-category">NLP / Security</span>
                                 </div>
                                 <div class="project-body">
+                                    <p class="project-date">Additional project</p>
                                     <h3>Phishing Detection System</h3>
                                     <p class="description">Classified email and SMS messages using text preprocessing and logistic regression, with a Flask interface for checking messages.</p>
-                                    <p class="metric">92% detection accuracy · reported project result</p>
                                     <ul aria-label="Tools" class="tags">
                                         <li>NLP</li>
                                         <li>Flask</li>
@@ -2657,7 +2703,7 @@
                                 <div class="project-top">
                                     <span class="project-num">08</span>
                                     <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                             <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                             <path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"></path>
                                         </svg>
@@ -2665,6 +2711,7 @@
                                     <span class="project-category">Cryptography / Security</span>
                                 </div>
                                 <div class="project-body">
+                                    <p class="project-date">Additional project</p>
                                     <h3>Image Encryption System</h3>
                                     <p class="description">Implemented a hybrid AES and RSA approach to protect image data and support secure transmission.</p>
                                     <ul aria-label="Tools" class="tags">
@@ -2689,8 +2736,8 @@
                             <h2>About me</h2>
                         </div>
                         <div class="about-copy">
-                            <p>I completed my B.Tech in Cyber Security at Hyderabad Institute of Technology and Management in 2025. My academic work introduced me to programming, machine learning and network data, while my data analytics training gave me experience in business reporting and visualization.</p>
-                            <p>I enjoy working through the full analysis process: preparing data, exploring patterns, building useful measures and communicating the findings. I am particularly interested in entry-level data analyst and business analytics roles.</p>
+                            <p>I completed my B.Tech in Cyber Security at Hyderabad Institute of Technology and Management in 2025. Through Internshala Data Analytics &amp; Data Science training (2025–2026), I applied Excel, Power BI, Python and machine learning to hands-on analysis and dashboard projects.</p>
+                            <p>My project work covers customer retention, financial transaction analysis, SQL reporting and social media analytics. I am interested in entry-level Data Analyst roles where I can use data validation, exploratory analysis, visualization and KPI tracking to support business reporting.</p>
                         </div>
                     </section>
                     <section class="info-section" id="skills">
@@ -2701,63 +2748,63 @@
                         <div class="skill-list">
                             <div class="skill-row reveal">
                                 <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                         <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                         <path d="M160 80c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-352zM0 272c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48L0 272zM368 96l32 0c26.5 0 48 21.5 48 48l0 288c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48z"></path>
                                     </svg>
                                 </div>
                                 <h3>Data analysis</h3>
-                                <p>Data cleaning, EDA, statistical analysis, visualization</p>
+                                <p>Data cleaning, validation, data transformation, exploratory data analysis (EDA), statistical analysis, data visualization</p>
                             </div>
                             <div class="skill-row reveal">
                                 <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                         <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                         <path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"></path>
                                     </svg>
                                 </div>
                                 <h3>Python</h3>
-                                <p>pandas, NumPy, Jupyter Notebook, automation</p>
+                                <p>Pandas, NumPy, Jupyter Notebook</p>
                             </div>
                             <div class="skill-row reveal">
                                 <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                         <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                         <path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"></path>
                                     </svg>
                                 </div>
                                 <h3>SQL</h3>
-                                <p>MySQL, joins, CTEs, aggregation, query optimization, validation</p>
+                                <p>MySQL, joins, subqueries, CTEs, window functions, aggregation, query optimization</p>
                             </div>
                             <div class="skill-row reveal">
                                 <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                                         <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                         <path d="M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM160 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm128-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm64 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM480 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"></path>
                                     </svg>
                                 </div>
                                 <h3>Business intelligence</h3>
-                                <p>Power BI, DAX, Power Query, KPIs, dashboards, Excel, pivot tables, data modeling</p>
+                                <p>Power BI, Power Query, DAX, data modeling, dashboards, KPI tracking, analytical reporting; Excel (PivotTables, formulas, charts)</p>
                             </div>
                             <div class="skill-row reveal">
                                 <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                                         <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                         <path d="M184 0c30.9 0 56 25.1 56 56l0 400c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.6 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56l0-400c0-30.9 25.1-56 56-56z"></path>
                                     </svg>
                                 </div>
                                 <h3>Machine learning</h3>
-                                <p>Logistic regression, random forest, SVM, ensemble models, feature engineering</p>
+                                <p>Scikit-learn, Logistic Regression, Random Forest, SVM</p>
                             </div>
                             <div class="skill-row reveal">
                                 <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
+                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
                                         <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                         <path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"></path>
                                     </svg>
                                 </div>
                                 <h3>Development &amp; tools</h3>
-                                <p>Git, Flask, Flask-Socket.IO, Scapy, real-time monitoring</p>
+                                <p>Git, Flask, Scapy</p>
                             </div>
                         </div>
                     </section>
@@ -2778,19 +2825,28 @@
                                 <p>Government Institute of Electronics</p>
                             </article>
                             <article class="edu reveal">
-                                <p class="date">Professional training</p>
-                                <h3>Data Analytics Training</h3>
-                                <p>Internshala · Python, SQL, machine learning, Power BI, EDA and visualization</p>
+                                <p class="date">2025 — 2026</p>
+                                <h3>Data Analytics &amp; Data Science Training</h3>
+                                <p>Internshala · Applied Excel, Power BI, Python and machine learning in hands-on analysis and dashboard projects.</p>
                             </article>
                             <article class="edu reveal">
-                                <h3>Certification topics</h3>
+                                <h3>Certifications</h3>
                                 <ul class="certs">
-                                    <li>Python data preparation</li>
-                                    <li>Machine learning</li>
-                                    <li>NLP essentials</li>
-                                    <li>SQL for data analysis</li>
-                                    <li>Power BI</li>
-                                    <li>Deep learning</li>
+                                    <li>SQL for Data Analysis</li>
+                                    <li>Power BI Visualization</li>
+                                    <li>Data Analysis with MS Excel</li>
+                                    <li>Python Data Preparation &amp; Analysis</li>
+                                </ul>
+                                <h3 class="publication-heading">Publications</h3>
+                                <ul class="publication-list">
+                                    <li>
+                                        <strong>Image Encryption Using Advanced Cryptographic Techniques</strong>
+                                        <span>IJRAR · 2024</span>
+                                    </li>
+                                    <li>
+                                        <strong>DoS Attack Detection Tool</strong>
+                                        <span>IJARESM · 2025</span>
+                                    </li>
                                 </ul>
                             </article>
                         </div>
@@ -2805,7 +2861,7 @@
                         </div>
                         <div class="contact-links">
                             <a href="mailto:prajvinerugu@gmail.com">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                                     <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                     <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path>
                                 </svg>
@@ -2813,7 +2869,7 @@
                                 <span aria-hidden="true">↗</span>
                             </a>
                             <a href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 496 512" xmlns="http://www.w3.org/2000/svg">
+                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 496 512" xmlns="http://www.w3.org/2000/svg">
                                     <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                     <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path>
                                 </svg>
@@ -2821,7 +2877,7 @@
                                 <span aria-hidden="true">↗</span>
                             </a>
                             <a href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                     <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                     <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path>
                                 </svg>
