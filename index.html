@@ -2359,6 +2359,153 @@
                 color: var(--muted);
                 font: 11px/1.5 var(--mono);
             }
+
+            /* About appears immediately after the introduction. */
+            .about-intro #about {
+                border-top: 1px solid var(--line);
+                border-bottom: 0;
+                padding: 27px 0 30px;
+            }
+
+            .about-intro .info-label {
+                margin-bottom: 14px;
+            }
+
+            /* Alternative contact options for visitors without Gmail. */
+            .email-options {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 18px;
+                align-items: center;
+                margin-top: 16px;
+                font-size: 12px;
+            }
+
+            .email-options a,
+            .email-options button {
+                color: var(--inverse-ink);
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+
+            .email-options button {
+                background: transparent;
+                border: 0;
+                padding: 0;
+                font: inherit;
+            }
+
+            .email-options a:hover,
+            .email-options button:hover {
+                opacity: .8;
+            }
+
+            #email-status:empty {
+                display: none;
+            }
+
+            @media (max-width: 760px) {
+                .rail-email {
+                    display: flex;
+                    margin-top: 10px;
+                    padding: 7px 9px;
+                }
+
+                .about-intro #about {
+                    padding: 22px 0 24px;
+                }
+            }
+
+            /* Interactive profile card and touch feedback */
+            .portrait-flip {
+                display: block;
+                width: 100%;
+                padding: 0;
+                color: inherit;
+                text-align: left;
+                perspective: 1000px;
+                -webkit-tap-highlight-color: transparent;
+                touch-action: manipulation;
+            }
+
+            .portrait-rotor {
+                position: absolute;
+                inset: 0;
+                display: block;
+                transform-style: preserve-3d;
+                transition: transform 700ms cubic-bezier(.22, .78, .24, 1);
+            }
+
+            .portrait-flip[aria-pressed="true"] .portrait-rotor {
+                transform: rotateY(180deg);
+            }
+
+            .portrait-face {
+                position: absolute;
+                inset: 0;
+                display: block;
+                overflow: hidden;
+                background: var(--surface);
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+            }
+
+            .portrait-front {
+                transform: rotateY(0deg);
+            }
+
+            .portrait-back {
+                transform: rotateY(180deg);
+            }
+
+            .portrait-back img {
+                filter: none;
+                object-position: center;
+            }
+
+            .portrait-flip {
+                cursor: pointer;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                .motion-ready .portrait-flip:hover .portrait-back img {
+                    transform: none;
+                }
+            }
+
+            /* Native press feedback, with no effect on scrolling or link behavior. */
+            .touch-feedback {
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            .touch-feedback:active {
+                scale: .97;
+            }
+
+            .touch-ripple-layer {
+                position: fixed;
+                overflow: hidden;
+                z-index: 100;
+                pointer-events: none;
+            }
+
+            .touch-ripple-wave {
+                position: absolute;
+                border-radius: 50%;
+                background: #888;
+                pointer-events: none;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .portrait-rotor {
+                    transition: none !important;
+                }
+
+                .touch-feedback:active {
+                    scale: 1;
+                }
+            }
         </style>
     </head>
     <body>
@@ -2375,8 +2522,8 @@
                 </a>
                 <nav aria-label="Main navigation" id="navigation">
                     <a aria-current="location" href="#home">Home</a>
-                    <a href="#projects">Projects</a>
                     <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
                     <a href="#skills">Skills</a>
                     <a href="#education">Education</a>
                     <a class="nav-contact" href="#contact">Contact</a>
@@ -2395,13 +2542,23 @@
         <main class="layout" id="main">
             <aside aria-label="Profile" class="identity">
                 <div class="profile">
-                    <div class="portrait">
-                        <div aria-hidden="true" class="portrait-fallback">
-                            <span class="initials">PE</span>
-                            <span class="photo-label">Profile photo</span>
-                        </div>
-                        <img alt="Portrait of Prajvin Erugu" decoding="async" hidden="" onerror="this.hidden=true" onload="this.hidden=false" src="vampie.JPG"/>
-                    </div>
+                    <button class="portrait portrait-flip" id="portrait-flip" type="button"
+                            aria-label="Show alternate profile image" aria-pressed="false">
+                        <span class="portrait-rotor">
+                            <span class="portrait-face portrait-front">
+                                <span aria-hidden="true" class="portrait-fallback">
+                                    <span class="initials">PE</span>
+                                    <span class="photo-label">Profile photo</span>
+                                </span>
+                                <img alt="Portrait of Prajvin Erugu" decoding="async" hidden
+                                     onerror="this.hidden=true" onload="this.hidden=false" src="vampie.JPG"/>
+                            </span>
+                            <span class="portrait-face portrait-back" aria-hidden="true">
+                                <img alt="Sanji anime illustration" decoding="async"
+                                     src="profile-back.webp"/>
+                            </span>
+                        </span>
+                    </button>
                 </div>
                 <div class="identity-copy">
                     <p class="identity-name">Prajvin Erugu</p>
@@ -2412,7 +2569,7 @@
                         <a href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 496 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg> GitHub</a>
                         <a href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg> LinkedIn</a>
                     </div>
-                    <a class="rail-email" href="mailto:prajvinerugu@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
+                    <a class="rail-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prajvinerugu@gmail.com" rel="noopener noreferrer" target="_blank">Send an email <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="rail-foot">
                     <span>HYDERABAD, IN</span>
@@ -2423,8 +2580,8 @@
                 <section class="hero" id="home">
                     <div class="hero-copy">
                         <p class="intro-label">DATA ANALYTICS / BUSINESS INTELLIGENCE</p>
-                        <h1>Data analytics.<br/><span class="hero-secondary">Business intelligence.</span></h1>
-                        <p>I am a B.Tech graduate with hands-on project experience in Python, SQL (MySQL), Microsoft Excel and Power BI. I work with data cleaning, exploratory analysis, KPI dashboards and reporting, with projects in customer retention, financial transactions and operational reporting.</p>
+                        <h1>Data Analytics.</h1>
+                        <p>I’m an entry-level Data Analyst with hands-on experience using Python, SQL, Excel and Power BI to turn raw data into clear reports and useful dashboards.</p>
                         <div class="actions">
                             <a class="button primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
                             <a class="button outline" href="resume.pdf" download="Prajvin_Erugu_Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
@@ -2432,6 +2589,18 @@
                         </div>
                     </div>
                 </section>
+                <div class="shell about-intro">
+                    <section class="info-section reveal" id="about">
+                        <div class="info-label">
+                            <p class="kicker">01 / BACKGROUND</p>
+                            <h2>About me</h2>
+                        </div>
+                        <div class="about-copy">
+                            <p>I graduated with a B.Tech in Cyber Security from Hyderabad Institute of Technology and Management in 2025, after completing a diploma in Biomedical Engineering. I developed my focus on analytics through Internshala’s Data Analytics &amp; Data Science training (2025–2026).</p>
+                            <p>My projects have given me the opportunity to explore customer behaviour, financial risk and social media performance. I’m looking to apply that experience in a business environment, contribute to informed decisions and grow as an analyst.</p>
+                        </div>
+                    </section>
+                </div>
                 <div class="tool-band">
                     <div class="shell toolkit">
                         <span class="tool-title">TECHNICAL TOOLKIT</span>
@@ -2481,7 +2650,7 @@
                     <div class="shell">
                         <div class="section-heading reveal">
                             <div>
-                                <p class="kicker">01 / WORK</p>
+                                <p class="kicker">02 / WORK</p>
                                 <h2>Selected projects</h2>
                             </div>
                             <p>Five resume projects followed by additional work in data science and cyber security.</p>
@@ -2726,20 +2895,9 @@
                                 </div>
                             </article>
                         </div>
-                        <a class="github-link" href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank">More on GitHub <span>↗</span></a>
                     </div>
                 </section>
                 <div class="shell content">
-                    <section class="info-section reveal" id="about">
-                        <div class="info-label">
-                            <p class="kicker">02 / BACKGROUND</p>
-                            <h2>About me</h2>
-                        </div>
-                        <div class="about-copy">
-                            <p>I completed my B.Tech in Cyber Security at Hyderabad Institute of Technology and Management in 2025. Through Internshala Data Analytics &amp; Data Science training (2025–2026), I applied Excel, Power BI, Python and machine learning to hands-on analysis and dashboard projects.</p>
-                            <p>My project work covers customer retention, financial transaction analysis, SQL reporting and social media analytics. I am interested in entry-level Data Analyst roles where I can use data validation, exploratory analysis, visualization and KPI tracking to support business reporting.</p>
-                        </div>
-                    </section>
                     <section class="info-section" id="skills">
                         <div class="info-label">
                             <p class="kicker">03 / TOOLKIT</p>
@@ -2858,14 +3016,19 @@
                             <p class="kicker">05 / CONTACT</p>
                             <h2>Let's connect</h2>
                             <p>For entry-level analytics opportunities or questions about my projects, feel free to reach out.</p>
+                            <div class="email-options" aria-label="Other ways to email">
+                                <a href="mailto:prajvinerugu@gmail.com">Use email app</a>
+                                <button type="button" id="copy-email" hidden>Copy email address</button>
+                            </div>
+                            <p id="email-status" role="status" aria-live="polite"></p>
                         </div>
                         <div class="contact-links">
-                            <a href="mailto:prajvinerugu@gmail.com">
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prajvinerugu@gmail.com" rel="noopener noreferrer" target="_blank">
                                 <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                                     <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
                                     <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path>
                                 </svg>
-                                <span><small>Email</small>prajvinerugu@gmail.com</span>
+                                <span><small>Email · Open in Gmail</small>prajvinerugu@gmail.com</span>
                                 <span aria-hidden="true">↗</span>
                             </a>
                             <a href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank">
@@ -2931,6 +3094,20 @@
             } }, { passive: true });
             addEventListener('resize', update);
             update();
+
+            // Copy the public contact address; no email is sent automatically.
+            const copyEmail = document.querySelector('#copy-email');
+            const emailStatus = document.querySelector('#email-status');
+            copyEmail.hidden = false;
+            copyEmail.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText('prajvinerugu@gmail.com');
+                    emailStatus.textContent = 'Email address copied.';
+                } catch (error) {
+                    emailStatus.textContent = 'Please select and copy the email address shown here: prajvinerugu@gmail.com';
+                }
+            });
+
             // Motion enhancement. Content and native controls remain usable without JavaScript.
             (() => {
                 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -3002,6 +3179,103 @@
                         target = detail.open; });
                 });
                 reduced.addEventListener?.('change', () => { enable(); filterAnimations.forEach(a => a.cancel()); accordions.forEach(fn => fn()); setupReveal(); });
+            })();
+
+            // Flip the portrait on tap, click or native keyboard button activation.
+            // Keep the alternate image hidden from screen readers until it is shown.
+            (() => {
+                const card = document.querySelector('#portrait-flip');
+                const front = card.querySelector('.portrait-front');
+                const back = card.querySelector('.portrait-back');
+
+                card.addEventListener('click', () => {
+                    const flipped = card.getAttribute('aria-pressed') !== 'true';
+                    card.setAttribute('aria-pressed', String(flipped));
+                    front.setAttribute('aria-hidden', String(flipped));
+                    back.setAttribute('aria-hidden', String(!flipped));
+                    card.setAttribute('aria-label', flipped ? 'Show original profile image' : 'Show alternate profile image');
+                });
+            })();
+
+            // Small monochrome ripple on intentional taps/clicks.
+            // Native click events prevent the effect from firing during a scroll.
+            (() => {
+                const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+                const interactive = [
+                    '.portrait-flip', '.button', '.filter', '.theme', '.menu',
+                    '.rail-email', '.header-contact', '.socials a', '.contact-links a',
+                    '.project details summary', '.email-options a', '.email-options button',
+                    '#navigation a'
+                ].join(', ');
+
+                document.querySelectorAll(interactive).forEach(element => {
+                    element.classList.add('touch-feedback');
+                });
+
+                let currentRipple = null;
+
+                function clearRipple() {
+                    if (currentRipple) {
+                        currentRipple.remove();
+                        currentRipple = null;
+                    }
+                }
+
+                document.addEventListener('click', event => {
+                    const target = event.composedPath().find(element =>
+                        element instanceof Element && element.matches(interactive));
+
+                    if (!target || target.matches('.portrait-flip') || reducedMotion.matches ||
+                        !Element.prototype.animate || event.detail === 0) {
+                        return;
+                    }
+
+                    const rect = target.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+
+                    clearRipple();
+                    const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+                    const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+                    const diameter = 2 * Math.hypot(Math.max(x, rect.width - x),
+                        Math.max(y, rect.height - y));
+
+                    const layer = document.createElement('span');
+                    layer.className = 'touch-ripple-layer';
+                    layer.setAttribute('aria-hidden', 'true');
+                    Object.assign(layer.style, {
+                        left: rect.left + 'px',
+                        top: rect.top + 'px',
+                        width: rect.width + 'px',
+                        height: rect.height + 'px',
+                        borderRadius: getComputedStyle(target).borderRadius
+                    });
+
+                    const wave = document.createElement('span');
+                    wave.className = 'touch-ripple-wave';
+                    Object.assign(wave.style, {
+                        width: diameter + 'px',
+                        height: diameter + 'px',
+                        left: x - diameter / 2 + 'px',
+                        top: y - diameter / 2 + 'px'
+                    });
+                    layer.append(wave);
+                    document.body.append(layer);
+                    currentRipple = layer;
+
+                    const animation = wave.animate([
+                        { transform: 'scale(0)', opacity: .24 },
+                        { transform: 'scale(1)', opacity: 0 }
+                    ], { duration: 440, easing: 'ease-out' });
+
+                    animation.onfinish = () => {
+                        layer.remove();
+                        if (currentRipple === layer) currentRipple = null;
+                    };
+                });
+
+                window.addEventListener('scroll', clearRipple, { passive: true });
+                window.addEventListener('resize', clearRipple);
+                reducedMotion.addEventListener?.('change', clearRipple);
             })();
         </script>
     </body>
