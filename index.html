@@ -1,1282 +1,691 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <script>
-            try {
-                if (localStorage.getItem('portfolio-mono-theme') === 'dark')
-                    document.documentElement.dataset.theme = 'dark';
-            }
-            catch (e) { }
-        </script>
-        <meta charset="utf-8"/>
-        <meta content="width=device-width, initial-scale=1" name="viewport"/>
-        <meta content="Prajvin Erugu — entry-level Data Analyst portfolio featuring Python, SQL (MySQL), Microsoft Excel, Power BI, KPI dashboards and analytical reporting." name="description"/>
-        <meta content="#ffffff" name="theme-color"/>
-        <title>Prajvin Erugu | Data Analyst Portfolio</title>
-        <style>
-            :root {
-                color-scheme: light;
-                --bg: #f7f7f7;
-                --surface: #ffffff;
-                --ink: #121212;
-                --muted: #5b5b5b;
-                --line: #d7d7d7;
-                --mark-ink: #ffffff;
-                --inverse: #171717;
-                --inverse-ink: #ffffff;
-                --inverse-muted: #c6c6c6;
-                --inverse-line: #4c4c4c;
-                --sans: 'Segoe UI', Arial, sans-serif;
-                --mono: 'Consolas', 'Courier New', monospace;
-                --width: 1240px;
-            }
-
-            html[data-theme="dark"] {
-                color-scheme: dark;
-                --bg: #101010;
-                --surface: #191919;
-                --ink: #f5f5f5;
-                --muted: #b9b9b9;
-                --line: #383838;
-                --mark-ink: #101010;
-                --inverse: #ededed;
-                --inverse-ink: #171717;
-                --inverse-muted: #4d4d4d;
-                --inverse-line: #b7b7b7;
-            }
-
-            * { box-sizing: border-box; }
-            html { scroll-behavior: smooth; scroll-padding-top: 112px; }
-            body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
-            h1, h2, h3, p, figure { margin: 0; }
-            a { color: inherit; text-decoration: none; }
-            button { font: inherit; color: inherit; cursor: pointer; }
-            a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-            [hidden] { display: none !important; }
-            .skip { position: fixed; top: 12px; left: 12px; z-index: 100; padding: 10px 16px; background: var(--surface); transform: translateY(-200%); }
-            .skip:focus { transform: none; }
-            .shell, .hero { width: min(var(--width), calc(100% - 96px)); margin-inline: auto; }
-            .icon { width: 22px; height: 22px; flex: none; vertical-align: middle; }
-            svg { filter: grayscale(1); }
-            .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; z-index: 50; }
-
-            /* Floating, translucent navigation. */
-            header { position: sticky; top: 0; z-index: 30; padding: 14px 0; }
-            .header-inner { min-height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 10px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: box-shadow .3s, background .3s; }
-            @supports (backdrop-filter: blur(20px)) {
-                .header-inner { background: color-mix(in srgb, var(--surface) 83%, transparent); backdrop-filter: blur(20px) saturate(0); }
-            }
-            header.is-scrolled .header-inner { box-shadow: 0 8px 30px #00000012; }
-            .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
-            .brand-mark { width: 36px; height: 36px; }
-            .brand small { display: block; font: 9px/1.4 var(--mono); letter-spacing: .09em; color: var(--muted); margin-top: 3px; }
-            nav { display: flex; gap: 24px; align-items: center; }
-            nav a { font-size: 13px; position: relative; color: var(--muted); padding-block: 10px; }
-            nav a::after { content: ''; position: absolute; bottom: 3px; left: 0; right: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
-            nav a:hover, nav a[aria-current] { color: var(--ink); }
-            nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
-            .header-actions { display: flex; align-items: center; gap: 8px; }
-            .theme, .menu { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; }
-            .theme svg { width: 19px; height: 19px; transition: transform .35s; }
-            .theme:hover svg { transform: rotate(-18deg); }
-            .header-contact { background: var(--ink); color: var(--mark-ink); padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; }
-            .header-contact span { padding-left: 9px; }
-            .menu, .nav-contact { display: none; }
-
-            /* Full-width editorial introduction, with a standalone portrait. */
-            .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .78fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding: 58px 0 64px; }
-            .hero-copy { min-width: 0; }
-            .intro-label, .kicker, .tool-title, .project-num, .project-category, .project-date, .date, .filter-status, .rail-foot { font: 11px/1.5 var(--mono); letter-spacing: .065em; text-transform: uppercase; }
-            .intro-label { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; color: var(--muted); }
-            .intro-label::before { content: ''; width: 24px; height: 1px; background: currentColor; }
-            .hero-name { font-size: 23px; font-weight: 500; letter-spacing: -.025em; margin-bottom: 10px; }
-            .hero h1 { font-size: clamp(66px, 7.65vw, 112px); line-height: .92; font-weight: 650; letter-spacing: -.055em; max-width: 9ch; margin-left: -4px; }
-            .hero-copy > p:not(.intro-label):not(.hero-name) { max-width: 55ch; color: var(--muted); font-size: 17px; line-height: 1.75; margin-top: 30px; }
-            .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-            .button, .rail-email { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; font-weight: 600; transition: transform .2s, background .25s, color .25s; }
-            .button.primary { background: var(--ink); color: var(--mark-ink); border-color: var(--ink); }
-            .button.outline { background: var(--surface); }
-            .button.outline:hover, .rail-email:hover { background: var(--ink); color: var(--mark-ink); }
-            .button span, .rail-email span { display: inline-block; transition: transform .2s; }
-            .button:hover span, .rail-email:hover span { transform: translate(2px, -2px); }
-            .identity { min-width: 0; padding: 11px; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; }
-            .profile { aspect-ratio: 1.1; }
-            .portrait { width: 100%; height: 100%; display: block; padding: 0; border: 0; background: transparent; perspective: 1400px; border-radius: 8px; cursor: pointer; }
-            .portrait-rotor { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .78s cubic-bezier(.22,.8,.25,1); }
-            .portrait[aria-pressed="true"] .portrait-rotor { transform: rotateY(180deg); }
-            .portrait-face { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 8px; background: var(--bg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-            .portrait-back { transform: rotateY(180deg); }
-            .portrait-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; transition: transform .6s; }
-            .portrait-front img { position: absolute; inset: 0; filter: grayscale(1); }
-            .portrait-back img { object-position: center; }
-            .portrait-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--ink) 4%, transparent) 14px 15px); }
-            .initials { font-size: clamp(60px, 7vw, 100px); line-height: 1; font-weight: 650; letter-spacing: -.1em; }
-            .photo-label { font: 10px/1.6 var(--mono); color: var(--muted); margin-top: 14px; text-transform: uppercase; }
-            .portrait-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0000, #0005, #0000); opacity: 0; pointer-events: none; }
-            .is-turning .portrait-face::after { animation: page-shadow .8s both; }
-            @keyframes page-shadow { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
-            @media (hover: hover) and (pointer: fine) { .portrait:hover img { transform: scale(1.035); } }
-            .identity-copy { padding: 16px 10px 8px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; }
-            .identity-name { font-size: 19px; font-weight: 700; letter-spacing: -.03em; }
-            .hero-role, .location { color: var(--muted); font-size: 12px; grid-column: 1; }
-            .eyebrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; margin-top: 13px; font-size: 11px; }
-            .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent); }
-            .socials { grid-column: 2; grid-row: 1 / 4; display: flex; gap: 6px; }
-            .socials a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 6px; }
-            .socials .icon { width: 16px; height: 16px; }
-            .socials a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-            .rail-email { grid-column: 1 / -1; margin-top: 14px; }
-            .rail-foot { display: none; }
-
-            /* About and technology strip. */
-            .about-intro { border-top: 1px solid var(--line); }
-            .info-section { display: grid; grid-template-columns: minmax(180px,.7fr) minmax(0,1.5fr); gap: 48px; padding-block: 58px; border-bottom: 1px solid var(--line); }
-            .kicker { color: var(--muted); margin-bottom: 12px; }
-            h2 { font-size: clamp(32px, 4vw, 49px); font-weight: 600; letter-spacing: -.055em; line-height: 1.04; }
-            .about-copy { max-width: 72ch; font-size: 16px; color: var(--muted); }
-            .about-copy p + p { margin-top: 15px; }
-            .tool-band { margin-top: 28px; }
-            .toolkit { background: var(--inverse); color: var(--inverse-ink); border-radius: 10px; min-height: 96px; display: flex; align-items: center; gap: 30px; padding: 21px 27px; }
-            .tool-title { color: var(--inverse-muted); min-width: 125px; }
-            .tool-list { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 18px; flex-wrap: wrap; }
-            .tool { display: flex; gap: 9px; align-items: center; font-size: 14px; font-weight: 600; transition: transform .2s; }
-            .tool:hover { transform: translateY(-3px); }
-            .tool svg { width: 27px; height: 27px; }
-
-            /* Project gallery. The featured project is a two-panel editorial spread. */
-            .work-section { padding-block: 76px 54px; }
-            .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 24px; }
-            .section-heading > p { color: var(--muted); max-width: 38ch; font-size: 14px; }
-            .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
-            .filters { display: flex; flex-wrap: wrap; gap: 7px; }
-            .filter { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; font-size: 12px; transition: background .2s, color .2s; }
-            .filter[aria-pressed="true"], .filter:hover { background: var(--ink); color: var(--mark-ink); border-color: var(--ink); }
-            .filter-status { color: var(--muted); white-space: nowrap; }
-            .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-            .project { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; transition: box-shadow .3s, border-color .3s; }
-            .project:hover { border-color: var(--muted); box-shadow: 0 8px 24px #00000009; }
-            .project::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb,var(--ink) 7%,transparent),transparent 70%); transition: opacity .3s; }
-            .project.spotlight-active::after { opacity: 1; }
-            .project-top { display: flex; align-items: center; gap: 12px; padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
-            .project-num { color: var(--muted); }
-            .project-icon { margin-left: auto; display: grid; place-items: center; order: 3; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; }
-            .project-icon svg { width: 24px; height: 24px; }
-            .project-category { font-size: 10px; color: var(--muted); }
-            .project-body { padding: 24px; display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
-            .project-date { color: var(--muted); font-size: 10px; margin-bottom: 9px; }
-            .project h3 { font-size: clamp(23px, 2.2vw, 31px); font-weight: 600; letter-spacing: -.045em; line-height: 1.12; margin-bottom: 14px; }
-            .description, .project details p { font-size: 14px; color: var(--muted); }
-            .metric { font-size: 12px; border-left: 2px solid var(--ink); padding: 7px 10px; margin-top: 12px; background: var(--bg); }
-            .tags { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 18px 0 20px; }
-            .tags li { font-size: 11px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; }
-            .project details { width: 100%; margin-top: auto; border-top: 1px solid var(--line); }
-            .project summary { list-style: none; cursor: pointer; padding-top: 13px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
-            .project summary::-webkit-details-marker { display: none; }
-            .project summary span { font-size: 20px; font-weight: 400; line-height: 1; transition: transform .25s; }
-            .project details[open] summary span { transform: rotate(45deg); }
-            .project details p { padding-top: 13px; }
-            .project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
-            .featured .project-top { display: flex; flex-wrap: wrap; align-content: start; padding: 29px; background: var(--inverse); color: var(--inverse-ink); border: 0; }
-            .featured .project-num, .featured .project-category { color: var(--inverse-muted); }
-            .featured .project-icon { border-color: var(--inverse-line); }
-            .featured .project-body { padding: 32px; }
-            .featured .project-body h3 { font-size: clamp(32px,3.5vw,47px); }
-            .featured-label { font: 10px/1.5 var(--mono); text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 4px 7px; margin-bottom: 16px; }
-            .feature-figure { order: 4; flex-basis: 100%; border-top: 1px solid var(--inverse-line); margin-top: 18px; padding-top: 18px; }
-            .feature-caption { display: flex; justify-content: space-between; font: 11px/1.4 var(--mono); text-transform: uppercase; color: var(--inverse-muted); margin-bottom: 14px; }
-            .feature-measures { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-            .feature-measures > span { min-height: 91px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; border: 1px solid var(--inverse-line); border-radius: 6px; padding: 12px; font-size: 13px; }
-            .feature-measures i { font: 10px/1.4 var(--mono); color: var(--inverse-muted); }
-
-            /* Skills and credentials. */
-            .content { border-top: 1px solid var(--line); }
-            .skill-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-            .skill-row { padding: 19px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-            .skill-symbol { margin-bottom: 9px; }
-            .skill-symbol svg { width: 26px; height: 26px; }
-            .skill-row h3, .edu h3 { font-size: 18px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; margin-bottom: 8px; }
-            .skill-row p, .edu p:not(.date), .certs, .publication-list { color: var(--muted); font-size: 13px; }
-            .edu + .edu { border-top: 1px solid var(--line); padding-top: 19px; margin-top: 19px; }
-            .date { color: var(--muted); margin-bottom: 7px; }
-            .certs, .publication-list { margin: 8px 0 0; padding-left: 18px; }
-            .publication-heading { margin-top: 20px; }
-            .publication-list li + li { margin-top: 6px; }
-            .contact-section { margin-top: 54px; }
-            .contact-inner { background: var(--inverse); color: var(--inverse-ink); border-radius: 12px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
-            .contact-inner .kicker, .contact-inner > div > p:not(.kicker) { color: var(--inverse-muted); }
-            .contact-inner h2 { font-size: clamp(40px,5vw,66px); margin-bottom: 18px; }
-            .email-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-            .email-options a, .email-options button { border: 1px solid var(--inverse-line); border-radius: 6px; padding: 8px 12px; background: transparent; font-size: 12px; }
-            #email-status { font-size: 12px; margin-top: 8px; }
-            .contact-links a { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--inverse-line); font-size: 15px; overflow-wrap: anywhere; }
-            .contact-links small { display: block; font-size: 11px; color: var(--inverse-muted); }
-            .contact-links a > span:last-child { margin-left: auto; }
-            footer { padding-block: 24px 36px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: var(--muted); }
-
-            /* Motion: silk reveals, subtle touch feedback and pond ripples. */
-            .motion-ready .hero-copy > * { animation: silk-in .75s cubic-bezier(.2,.8,.2,1) both; }
-            .motion-ready .hero-copy > :nth-child(2) { animation-delay: 70ms; }
-            .motion-ready .hero-copy > :nth-child(3) { animation-delay: 130ms; }
-            .motion-ready .hero-copy > :nth-child(4) { animation-delay: 200ms; }
-            .motion-ready .hero-copy > :nth-child(5) { animation-delay: 270ms; }
-            .motion-ready .identity { animation: silk-in .9s .15s cubic-bezier(.2,.8,.2,1) both; }
-            @keyframes silk-in { from { opacity: 0; transform: translateY(20px); clip-path: inset(0 0 9% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
-            .motion-ready .reveal { transition: opacity .65s, transform .65s, box-shadow .3s; transition-delay: var(--reveal-delay,0ms); }
-            .motion-ready .waiting { opacity: 0; transform: translateY(24px); }
-            .motion-ready .visible { opacity: 1; transform: none; }
-            .touch-feedback { -webkit-tap-highlight-color: transparent; }
-            .touch-feedback:active { transform: scale(.98); }
-            .touch-ripple-layer { position: fixed; overflow: hidden; pointer-events: none; z-index: 90; }
-            .touch-ripple-wave { position: absolute; border-radius: 50%; border: 2px solid #999; box-shadow: inset 0 0 12px #9995; }
-            @media (max-width: 1050px) {
-                .shell, .hero { width: calc(100% - 56px); }
-                nav { gap: 15px; }
-                .header-contact { display: none; }
-                .nav-contact { display: block; }
-                .hero { gap: 32px; grid-template-columns: minmax(0,1.3fr) minmax(250px,.8fr); }
-                .hero h1 { font-size: clamp(64px,9vw,96px); }
-                .toolkit { gap: 18px; }
-                .tool-list { gap: 12px; }
-            }
-            @media (max-width: 760px) {
-                html { scroll-padding-top: 91px; }
-                .shell, .hero { width: calc(100% - 32px); }
-                header { padding-block: 8px; }
-                .header-inner { min-height: 60px; padding: 8px 12px; }
-                .menu { display: grid; }
-                nav { display: none; position: absolute; top: 74px; left: 16px; right: 16px; padding: 12px 18px; flex-direction: column; align-items: stretch; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px #0002; }
-                nav.open { display: flex; }
-                nav a { padding: 12px 0; }
-                .hero { grid-template-columns: 1fr; gap: 26px; padding-block: 33px 36px; }
-                .hero h1 { font-size: clamp(64px,13vw,100px); }
-                .hero-copy > p:not(.intro-label):not(.hero-name) { font-size: 16px; margin-top: 22px; }
-                .intro-label { margin-bottom: 15px; }
-                .identity { width: 100%; max-width: 450px; }
-                .profile { aspect-ratio: 1.35; }
-                .info-section { grid-template-columns: 1fr; gap: 20px; padding-block: 35px; }
-                .toolkit { display: block; padding: 18px; }
-                .tool-title { display: block; margin-bottom: 14px; }
-                .tool-list { justify-content: flex-start; gap: 16px 22px; }
-                .tool svg { width: 23px; height: 23px; }
-                .work-section { padding-block: 48px 34px; }
-                .section-heading { display: block; }
-                .section-heading > p { margin-top: 12px; }
-                .filter-row { align-items: flex-start; flex-direction: column; gap: 10px; }
-                .project-grid, .project.featured { grid-template-columns: 1fr; }
-                .project-body, .featured .project-body, .featured .project-top { padding: 20px; }
-                .project-top { padding: 15px 20px; }
-                .contact-inner { grid-template-columns: 1fr; gap: 22px; padding: 24px; }
-                .contact-section { margin-top: 35px; }
-            }
-            @media (max-width: 360px) {
-                .brand small { display: none; }
-                .skill-list { grid-template-columns: 1fr; }
-                .hero h1 { font-size: 57px; }
-                .intro-label { font-size: 10px; }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-                .motion-ready .waiting { opacity: 1; transform: none; }
-            }
-
-
-            /* Design 14 — Atlas: a monochrome modular workspace. */
-            :root {
-                --bg: #ededed;
-                --surface: #fff;
-                --ink: #161616;
-                --line: #d6d6d6;
-                --width: 1260px;
-            }
-            html[data-theme="dark"] {
-                --bg: #101010;
-                --surface: #1c1c1c;
-                --line: #393939;
-            }
-            body { font-size: 15px; }
-            .shell, .hero { width: min(var(--width), calc(100% - 80px)); }
-            header { padding: 12px 0 0; }
-            .header-inner { border-radius: 16px; min-height: 64px; }
-            .brand-mark { width: 34px; height: 34px; }
-            .hero {
-                display: grid;
-                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-                gap: 12px;
-                padding: 16px 0 12px;
-                align-items: stretch;
-            }
-            .hero-copy {
-                --ink: #f7f7f7;
-                --muted: #bdbdbd;
-                --line: #555;
-                --surface: #242424;
-                --mark-ink: #111;
-                color: var(--ink);
-                background: #111;
-                border-radius: 18px;
-                min-height: 405px;
-                padding: clamp(28px, 4.2vw, 60px);
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                position: relative;
-                isolation: isolate;
-                overflow: hidden;
-            }
-            .hero-copy::after {
-                content: '';
-                position: absolute;
-                inset: 0;
-                background: repeating-linear-gradient(90deg, transparent 0 79px, #ffffff08 79px 80px);
-                mask-image: linear-gradient(90deg, transparent 30%, #000);
-                z-index: -1;
-                pointer-events: none;
-            }
-            .intro-label { margin-bottom: 22px; font-size: 10px; }
-            .intro-label::before { width: 7px; height: 7px; border-radius: 50%; background: #eee; box-shadow: 0 0 0 4px #ffffff20; }
-            .hero h1 {
-                font-size: clamp(64px, 7.5vw, 108px);
-                line-height: .91;
-                letter-spacing: -.075em;
-                font-weight: 670;
-                max-width: none;
-                margin: 0 0 0 -4px;
-            }
-            .hero-copy > p:not(.intro-label):not(.hero-name) { font-size: 16px; line-height: 1.65; margin-top: 24px; max-width: 50ch; }
-            .actions { margin-top: 24px; gap: 8px; }
-            .button { border-radius: 30px; padding: 11px 15px; gap: 12px; }
-            .button.outline { background: transparent; }
-            .identity { border-radius: 18px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
-            .profile { aspect-ratio: 1.35; flex: 1; min-height: 245px; }
-            .portrait, .portrait-face { border-radius: 12px; }
-            .portrait-fallback { background: var(--bg); }
-            .identity-copy { padding: 18px 10px 8px; }
-            .identity-name { font-size: 23px; }
-            .rail-email { border-radius: 30px; }
-            .snapshot { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
-            .snapshot-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 19px 22px; min-width: 0; }
-            .snapshot-label { color: var(--muted); font: 10px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .055em; }
-            .snapshot-card strong { display: block; font-size: 43px; letter-spacing: -.075em; line-height: 1.12; margin: 8px 0 4px; font-weight: 650; }
-            .snapshot-card strong span { font-size: 16px; letter-spacing: -.025em; font-weight: 500; }
-            .snapshot-card p { color: var(--muted); font-size: 12px; }
-            .motion-ready .snapshot-card { animation: silk-in .7s .25s both; }
-            .motion-ready .snapshot-card:nth-child(2) { animation-delay: .34s; }
-            .motion-ready .snapshot-card:nth-child(3) { animation-delay: .43s; }
-            .about-intro { margin-top: 0; border: 0; }
-            .info-section { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 32px; grid-template-columns: minmax(170px,.65fr) minmax(0,1.6fr); gap: 32px; }
-            h2 { font-size: clamp(32px,3.8vw,50px); }
-            .tool-band { margin-top: 12px; }
-            .toolkit { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; min-height: 72px; padding: 16px 23px; }
-            .tool-title { color: var(--muted); }
-            .work-section { padding-block: 54px 40px; }
-            .section-heading { margin-bottom: 17px; }
-            .filter-row { padding: 13px 0 16px; }
-            .filter { border-radius: 30px; background: var(--surface); }
-            #filter-status { color: var(--muted); font: 11px/1.5 var(--mono); text-transform: uppercase; }
-            .project-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
-            .project { border-radius: 16px; }
-            .project-top { padding: 19px 19px 13px; gap: 8px; flex-wrap: wrap; }
-            .project-num { font-size: 12px; }
-            .project-category { font-size: 10px; flex: 1; }
-            .project-icon { width: 36px; height: 36px; border-radius: 10px; }
-            .project-icon svg { width: 20px; height: 20px; }
-            .project-body { padding: 20px; }
-            .project h3 { font-size: clamp(23px,2.3vw,29px); }
-            .project.featured { grid-column: span 2; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
-            .featured .project-top { padding: 22px; background: #222; color: #fff; }
-            .featured .project-num, .featured .project-category, .feature-caption, .feature-measures i { color: #c7c7c7; }
-            .featured .project-icon, .feature-figure, .feature-measures > span { border-color: #555; }
-            .feature-measures { grid-template-columns: 1fr; gap: 7px; }
-            .feature-measures > span { min-height: 0; padding: 10px; gap: 5px; flex-direction: row; align-items: center; font-size: 12px; }
-            .featured .project-body { padding: 24px; }
-            .featured .project-body h3 { font-size: clamp(27px,3vw,38px); }
-            .featured-label { border-radius: 20px; }
-            .content { border: 0; }
-            .content .info-section + .info-section { margin-top: 12px; }
-            .skill-row { background: var(--bg); border-radius: 12px; }
-            .contact-section { margin-top: 40px; }
-            .contact-inner { border-radius: 18px; }
-            @media (max-width: 1050px) {
-                .shell, .hero { width: calc(100% - 48px); }
-                .hero-copy { padding: 30px; }
-                .hero h1 { font-size: clamp(60px,8.7vw,90px); }
-                .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-            }
-            @media (max-width: 760px) {
-                .shell, .hero { width: calc(100% - 28px); }
-                header { padding-top: 8px; }
-                .header-inner { min-height: 58px; border-radius: 13px; }
-                .hero { grid-template-columns: 1fr; gap: 10px; padding-top: 12px; }
-                .hero-copy { min-height: 0; padding: 34px 24px; }
-                .hero h1 { font-size: clamp(58px,12.8vw,90px); }
-                .hero-copy > p:not(.intro-label):not(.hero-name) { font-size: 15px; }
-                .identity { max-width: none; }
-                .profile { flex: auto; min-height: 0; aspect-ratio: 1.4; }
-                .snapshot { gap: 7px; }
-                .snapshot-card { padding: 12px 9px; border-radius: 10px; }
-                .snapshot-card strong { font-size: clamp(26px,7vw,39px); }
-                .snapshot-card strong span { display: block; font-size: 11px; }
-                .snapshot-card p { font-size: 10px; line-height: 1.4; }
-                .snapshot-label { font-size: 9px; }
-                .info-section { grid-template-columns: 1fr; padding: 24px; gap: 16px; }
-                .about-copy { font-size: 15px; }
-                .work-section { padding-block: 36px 26px; }
-                .project-grid { grid-template-columns: 1fr; }
-                .project.featured { grid-column: auto; grid-template-columns: 1fr; }
-                .feature-measures { grid-template-columns: 1fr 1fr; }
-                .skill-list { grid-template-columns: 1fr; }
-                .contact-inner { padding: 25px; }
-            }
-            @media (max-width: 360px) {
-                .hero h1 { font-size: 52px; }
-                .hero-copy { padding: 29px 19px; }
-                .snapshot-card { padding: 10px 7px; }
-            }
-        </style>
-    </head>
-    <body>
-        <a class="skip" href="#main">Skip to content</a>
-        <div aria-hidden="true" class="progress"></div>
-        <header>
-            <div class="shell header-inner">
-                <a aria-label="Prajvin Erugu home" class="brand" href="#home">
-                    <svg aria-hidden="true" class="brand-mark" viewBox="0 0 40 40">
-                        <rect fill="currentColor" height="40" rx="8" width="40"></rect>
-                        <path d="M9 29V11h8a5 5 0 0 1 0 10H9M31 11H24V29h7M24 20h6" fill="none" stroke="var(--mark-ink)" stroke-linecap="square" stroke-width="2.4"></path>
-                    </svg>
-                    <span>Prajvin Erugu<small>DATA ANALYTICS</small></span>
-                </a>
-                <nav aria-label="Main navigation" id="navigation">
-                    <a aria-current="location" href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#education">Education</a>
-                    <a class="nav-contact" href="#contact">Contact</a>
-                </nav>
-                <div class="header-actions">
-                    <button aria-label="Switch to dark mode" class="theme" id="theme" title="Switch theme">
-                        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path d="M20 15.5A8.6 8.6 0 0 1 8.5 4 8.6 8.6 0 1 0 20 15.5Z"></path>
-                        </svg>
-                    </button>
-                    <a class="header-contact" href="#contact">Contact <span>↗</span></a>
-                    <button aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation" class="menu" id="menu">☰</button>
-                </div>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Prajvin Erugu — Data analytics portfolio, selected projects, skills and education.">
+    <title>Prajvin Erugu — Data Analytics</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #000; --surface: #101010; --text: #f5f5f5; --muted: #b3b3b3;
+            --ease: cubic-bezier(.22,1,.36,1);
+            --font: Inter, 'Segoe UI', Arial, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body { margin: 0; background: #000; color: var(--text); font: 16px/1.65 var(--font); isolation: isolate; }
+        h1,h2,h3,p,figure { margin: 0; }
+        h1,h2,h3 { line-height: 1.08; letter-spacing: -.05em; font-weight: 600; }
+        a { color: inherit; text-decoration: none; }
+        button,input { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        [hidden] { display: none!important; }
+        :focus-visible { outline: 2px solid #eee; outline-offset: 4px; }
+        .wrap { width: min(1180px, calc(100% - 112px)); margin-inline: auto; }
+        .micro { font-size: 11px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; }
+        .muted { color: var(--muted); }
+        .skip { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 12px; background: white; color: black; transform: translateY(-180%); }
+        .skip:focus { transform: none; }
+        #atmosphere { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        header { position: sticky; top: 0; z-index: 10; background: #000e; backdrop-filter: blur(18px); }
+        .nav { width: min(1320px,calc(100% - 64px)); height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 14px; white-space: nowrap; }
+        .brand svg { width: 27px; height: 27px; }
+        nav { display: flex; gap: clamp(12px,2.4vw,34px); }
+        nav a { position: relative; display: flex; align-items: center; min-height: 44px; color: #aaa; font-size: 14px; transition: color .25s; }
+        nav a span { display: none; }
+        nav a::after { content: ''; position: absolute; bottom: 7px; left: 0; right: 0; height: 1px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+        nav a:hover,nav a[aria-current] { color: #fff; }
+        nav a:hover::after,nav a[aria-current]::after { transform: scaleX(1); }
+        .nav-controls { display: flex; align-items: center; gap: 8px; }
+        .icon-button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #151515; transition: background .25s; }
+        .icon-button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+        .icon-button:hover { background: #303030; }
+        .icon-button:disabled { opacity: .55; cursor: default; }
+        #menu { display: none; }
+        #reading { position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: #ddd; transform: scaleX(0); transform-origin: left; }
+        .hero { min-height: calc(100svh - 76px); display: flex; align-items: center; }
+        .hero-layout { padding-block: clamp(50px,8vh,92px) 28px; }
+        .hero-top { display: flex; align-items: center; gap: 10px; color: #c9c9c9; margin-bottom: 42px; }
+        .availability { width: 6px; height: 6px; background: #eee; border-radius: 50%; }
+        .hero-grid { display: flex; align-items: end; justify-content: space-between; gap: 44px; }
+        .hero-title { flex: 1; min-width: 0; }
+        .hero-role { font-size: 17px; color: #d0d0d0; margin-bottom: 17px; }
+        h1 { font-size: clamp(4rem,9.1vw,8.5rem); font-weight: 600; line-height: .96; letter-spacing: -.075em; text-shadow: 0 2px 24px #000; }
+        .mask { display: block; overflow: hidden; padding: .03em .08em .09em 0; margin-bottom: -.09em; }
+        .mask span { display: block; animation: title-in .9s var(--ease) both; }
+        .mask:nth-child(2) span { animation-delay: .13s; }
+        .outline { color: #bbb; }
+        @keyframes title-in { from { transform: translateY(105%); opacity: .15; } to { transform: none; opacity: 1; } }
+        .hero-aside { width: clamp(144px,16vw,216px); flex: none; animation: reveal-in .9s .2s var(--ease) both; }
+        .portrait-shell { position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; background: #0b0b0b; animation: image-in 1s var(--ease) both; }
+        .portrait-shell img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transform: scale(1.04) translate(var(--px,0),var(--py,0)); transition: transform .4s var(--ease); }
+        .portrait-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #888; background: linear-gradient(145deg,#1a1a1a,#080808); }
+        .portrait-placeholder span { font-size: 12px; letter-spacing: .04em; }
+        .profile-photo figcaption { color: #c7c7c7; font-size: 12px; margin-top: 10px; }
+        .hero-index { display: none!important; }
+        @keyframes image-in { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+        .hero-bottom { display: flex; flex-direction: column; align-items: start; gap: 25px; margin-top: 30px; max-width: 490px; animation: reveal-in .8s .28s var(--ease) both; }
+        .hero-intro { font-size: 17px; color: #cecece; text-shadow: 0 2px 12px #000; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden; min-height: 48px; padding: 12px 19px; border: 0; border-radius: 4px; background: #1b1b1b; color: #eee; white-space: nowrap; font: 600 14px/1.35 var(--font); transition: background .25s,transform .25s var(--ease); }
+        .btn.primary { background: #f4f4f4; color: black; }
+        .btn:hover { background: #333; }
+        .btn.primary:hover { background: #d0d0d0; }
+        .btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.65; flex: none; }
+        .btn:active { scale: .98; }
+        .ripple { position: absolute; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .15; animation: ripple .55s ease-out forwards; }
+        @keyframes ripple { to { transform: scale(25); opacity: 0; } }
+        .hero-footer { margin-top: clamp(45px,8vh,86px); display: flex; justify-content: space-between; align-items: center; gap: 18px; color: #a7a7a7; }
+        .hero-footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+        .hero-footer a span { animation: nudge 2.6s ease-in-out infinite; }
+        @keyframes nudge { 50% { transform: translateY(4px); } }
+        section:not(.hero) { position: relative; padding-block: clamp(72px,9vw,130px); background: #000b; }
+        #about,#skills,#education { background: linear-gradient(90deg,#000e 0%,#000c 54%,#0007 100%); }
+        h2 { font-size: clamp(2.5rem,5vw,4.4rem); }
+        .section-id { color: #a3a3a3; margin-bottom: 18px; }
+        .split,.skill-layout { display: flex; align-items: start; gap: clamp(35px,7vw,100px); }
+        .split > :first-child,.skill-layout > :first-child { flex: 0 0 32%; }
+        .split > :last-child,.skill-layout > :last-child { flex: 1; min-width: 0; }
+        .about-copy { color: #d3d3d3; font-size: clamp(17px,1.5vw,20px); line-height: 1.7; }
+        .about-copy p+p { margin-top: 20px; }
+        .toolstrip { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; }
+        .toolstrip button { border: 0; background: transparent; min-height: 44px; font-size: 14px; padding: 7px 0; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #666; }
+        .toolstrip button:hover { text-decoration-color: white; }
+        #projects { background: #000c; }
+        .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 34px; }
+        .section-head > p { max-width: 37ch; font-size: 15px; }
+        .filters { display: flex; flex-wrap: wrap; gap: 6px 15px; }
+        .filter { min-height: 44px; background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 8px 2px; color: #aaa; font-size: 14px; transition: color .25s,border-color .25s; }
+        .filter[aria-pressed=true] { color: #fff; border-color: #ddd; }
+        .filter:hover { color: #fff; }
+        .catalog { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 20px 0 24px; }
+        .catalog input { width: min(320px,100%); min-height: 44px; background: transparent; border: 0; border-bottom: 1px solid #555; padding: 9px 0; font-size: 16px; }
+        .catalog input::placeholder { color: #aaa; }
+        .project-list { display: flex; flex-direction: column; }
+        .project { display: flex; align-items: start; width: 100%; gap: clamp(12px,2.2vw,30px); position: relative; isolation: isolate; text-align: left; background: transparent; border: 0; border-top: 1px solid #333; padding: 29px 0; transition: background .25s; }
+        .project:last-child { border-bottom: 1px solid #333; }
+        .project::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at var(--mx,50%) var(--my,50%),#ffffff0b,transparent 75%); opacity: 0; z-index: -1; transition: opacity .3s; }
+        .project:hover::before,.project:focus-visible::before { opacity: 1; }
+        .project-number { flex: 0 0 28px; color: #aaa; font-size: 12px; padding-top: 4px; font-variant-numeric: tabular-nums; }
+        .project-name,.project-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .project-name { flex: 1; }
+        .project-copy { flex: 1.05; }
+        .project-topic { color: #aaa; font-size: 12px; letter-spacing: 0; text-transform: none; }
+        .project-title { font-size: clamp(1.3rem,2.3vw,1.85rem); line-height: 1.18; font-weight: 600; letter-spacing: -.035em; transition: transform .35s var(--ease); }
+        .project .desc { color: #c3c3c3; font-size: 15px; line-height: 1.6; }
+        .project .tags { color: #a8a8a8; font-size: 12px; }
+        .project .result { color: #eee; font-size: 13px; font-weight: 550; }
+        .project-arrow { flex: 0 0 24px; color: #ccc; font-size: 21px; transition: transform .35s var(--ease); }
+        .project:hover .project-title { transform: translateX(4px); }
+        .project:hover .project-arrow { transform: translate(3px,-3px); }
+        .project img { width: 100%; max-height: 200px; object-fit: contain; object-position: left; margin-top: 8px; }
+        .project-seen { animation: reveal-in .6s var(--delay,0ms) var(--ease) backwards; }
+        .project-enter { animation: reveal-in .38s var(--ease) both; }
+        .reveal { animation: reveal-in .75s var(--delay,0ms) var(--ease) both; }
+        @keyframes reveal-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        details { border-top: 1px solid #333; padding: 16px 0; }
+        details:last-child { border-bottom: 1px solid #333; }
+        summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; min-height: 44px; font-size: clamp(21px,2vw,27px); font-weight: 550; line-height: 1.3; letter-spacing: -.03em; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; color: #aaa; font-size: 24px; margin-left: 14px; transition: transform .3s; }
+        details[open] summary::after { transform: rotate(45deg); }
+        .detail-body { color: #c1c1c1; font-size: 15px; padding: 12px 0 8px; }
+        details[open] .detail-body { animation: reveal-in .35s var(--ease) both; }
+        .detail-body p+p { margin-top: 10px; }
+        .related { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
+        .related button { border: 0; background: none; text-align: left; color: #eee; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; padding: 5px 0; font-size: 13px; }
+        .timeline { position: relative; padding-left: 24px; }
+        .timeline::before,.timeline::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #333; }
+        .timeline::after { background: #bbb; transform: scaleY(var(--timeline-progress,0)); transform-origin: top; transition: transform .25s; }
+        .timeline article { position: relative; padding-bottom: 29px; }
+        .timeline article::before { content: ''; position: absolute; left: -27px; top: 8px; width: 7px; height: 7px; background: #bbb; border-radius: 50%; }
+        .timeline article small { color: #aaa; }
+        .timeline article h3 { font-size: clamp(20px,2.2vw,26px); margin: 7px 0; letter-spacing: -.035em; }
+        .timeline article p { color: #b9b9b9; font-size: 15px; }
+        #contact { min-height: 420px; display: flex; align-items: center; background: #0009; }
+        #contact h2 { font-size: clamp(3.2rem,8vw,7rem); margin-bottom: 20px; }
+        .contact-email { color: #ccc; font-size: clamp(17px,2vw,24px); overflow-wrap: anywhere; margin-bottom: 26px; }
+        footer { padding: 24px 0; background: #000; }
+        footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        dialog { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(680px,100%); max-width: 100%; height: 100%; max-height: 100%; padding: 0; border: 0; background: #0c0c0c; color: #f4f4f4; overflow: auto; }
+        dialog[open] { animation: drawer-in .42s var(--ease) both; }
+        @keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+        dialog::backdrop { background: #000a; backdrop-filter: blur(5px); }
+        .drawer-head { position: sticky; top: 0; z-index: 2; background: #0c0c0ceb; backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; padding: 18px 26px; }
+        .drawer-content { padding: 20px clamp(22px,5vw,54px) 48px; }
+        .drawer-content h2 { font-size: clamp(2rem,4vw,3.3rem); margin: 18px 0; }
+        .drawer-content img { width: 100%; margin-top: 20px; }
+        .drawer-content .result { margin: 22px 0; font-weight: 600; }
+        .drawer-content .tags { color: #ccc; margin-top: 22px; font-size: 14px; }
+        .steps { display: flex; position: relative; gap: 4px; margin-top: 28px; }
+        .steps button { flex: 1; min-width: 0; min-height: 48px; padding: 9px 4px; background: none; border: 0; border-bottom: 1px solid #333; color: #aaa; }
+        .steps button[aria-pressed=true] { color: #fff; }
+        .step-indicator { position: absolute; bottom: 0; left: 0; width: calc((100% - 8px)/3); height: 2px; background: #eee; transform: translateX(var(--step-offset,0px)); transition: transform .35s var(--ease); }
+        #step-text { min-height: 105px; padding: 20px 0; color: #ccc; }
+        .drawer-nav { display: flex; justify-content: space-between; gap: 8px; }
+        .drawer-nav button:disabled { opacity: .4; cursor: default; }
+        @media(max-width: 900px) {
+            .wrap { width: calc(100% - 56px); }
+            .nav { width: calc(100% - 36px); height: 68px; }
+            nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #080808; padding: 12px 20px 20px; flex-direction: column; gap: 2px; }
+            nav.open { display: flex; }
+            #menu { display: flex; }
+            .hero { min-height: calc(100svh - 68px); }
+        }
+        @media(max-width: 650px) {
+            .wrap { width: calc(100% - 36px); }
+            .hero { background: linear-gradient(90deg,#000a,#0005); }
+            .hero-layout { display: flex; flex-direction: column; padding: 42px 0 24px; }
+            .hero-top { margin-bottom: 29px; order: 0; }
+            .hero-grid { display: contents; }
+            .hero-title { order: 1; }
+            h1 { font-size: clamp(3.6rem,15vw,6rem); }
+            .hero-bottom { order: 2; margin-top: 23px; gap: 20px; }
+            .hero-intro { font-size: 16px; }
+            .hero-aside { order: 3; margin-top: 28px; width: 145px; }
+            .hero-footer { order: 4; margin-top: 32px; font-size: 10px; }
+            .hero .btn { font-size: 13px; padding-inline: 11px; gap: 7px; }
+            .split,.skill-layout { flex-direction: column; gap: 28px; }
+            .split > :first-child,.skill-layout > :first-child { flex: auto; }
+            .split > :last-child,.skill-layout > :last-child { width: 100%; }
+            .catalog { align-items: start; flex-direction: column; gap: 10px; }
+            .catalog input { width: 100%; }
+            .project { flex-wrap: wrap; gap: 10px; padding: 22px 0; }
+            .project-number { flex-basis: 23px; order: 0; }
+            .project-name { flex: 1; order: 1; }
+            .project-arrow { order: 2; flex-basis: 19px; }
+            .project-copy { order: 3; flex: 0 0 calc(100% - 33px); margin-left: 33px; }
+            .project .desc { font-size: 14px; }
+            .filter { font-size: 13px; }
+            section:not(.hero),#projects { background: #000c; }
+        }
+        @media(hover:none),(pointer:coarse) { .project:hover .project-title,.project:hover .project-arrow { transform: none; } }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation: none!important; transition: none!important; scroll-behavior: auto!important; } }
+        .motion-off *, .motion-off *::before, .motion-off *::after { animation: none!important; transition: none!important; scroll-behavior: auto!important; }
+    </style>
+</head>
+<body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="atmosphere" aria-hidden="true"></canvas>
+    <header>
+        <div class="nav wrap">
+            <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="currentColor"/><path d="M7 23V9h7a4 4 0 0 1 0 8h-3m10-8h5m-5 7h5m-5 7h5M21 9v14" stroke="var(--bg)" stroke-width="2" fill="none"/></svg>Prajvin Erugu</a>
+            <nav id="nav" aria-label="Main navigation">
+                <a href="#home"><span>00</span>Home</a>
+                <a href="#about"><span>01</span>About</a>
+                <a href="#projects"><span>02</span>Projects</a>
+                <a href="#skills"><span>03</span>Skills</a>
+                <a href="#education"><span>04</span>Education</a>
+                <a href="#contact"><span>05</span>Contact</a>
+            </nav>
+            <div class="nav-controls">
+                <button class="icon-button" id="motion" aria-label="Pause motion" title="Pause motion" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="motion-icon" d="M9 5v14M15 5v14"/></svg></button>
+                <button class="icon-button" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
             </div>
-        </header>
-        <main class="layout" id="main">
-            <div class="workspace">
-                <section class="hero" id="home">
-                    <div class="hero-copy">
-                        <p class="intro-label">AVAILABLE FOR ENTRY-LEVEL ROLES</p>
-                        <h1>Data<br/>Analytics.</h1>
-                        <p>I’m an entry-level Data Analyst with hands-on experience using Python, SQL, Excel and Power BI to turn raw data into clear reports and useful dashboards.</p>
-                        <div class="actions">
-                            <a class="button primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
-                            <a class="button outline" href="resume.pdf" download="Prajvin_Erugu_Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
-                            <a class="button outline" href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
-                        </div>
+        </div>
+        <div id="reading" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+        <section class="hero" id="home">
+            <div class="wrap hero-layout">
+                <div class="hero-top micro"><span class="availability"></span> Open to opportunities</div>
+                <div class="hero-grid">
+                    <div class="hero-title">
+                        <p class="hero-role">Data Analyst</p>
+                        <h1><span class="mask"><span>Prajvin</span></span><span class="mask"><span class="outline">Erugu.</span></span></h1>
                     </div>
-                    <aside aria-label="Profile" class="identity">
-                        <div class="profile">
-                            <button class="portrait portrait-flip" id="portrait-flip" type="button"
-                                    aria-label="Show alternate profile image" aria-pressed="false">
-                                <span class="portrait-rotor">
-                                    <span class="portrait-face portrait-front">
-                                        <span aria-hidden="true" class="portrait-fallback">
-                                            <span class="initials">PE</span>
-                                            <span class="photo-label">Profile photo</span>
-                                        </span>
-                                        <img alt="Portrait of Prajvin Erugu" decoding="async" hidden
-                                             onerror="this.hidden=true" onload="this.hidden=false" src="vampie.JPG"/>
-                                    </span>
-                                    <span class="portrait-face portrait-back" aria-hidden="true">
-                                        <img alt="Sanji anime illustration" decoding="async"
-                                             src="./sanji-pfp-pinterest-2.jpg"/>
-                                    </span>
-                                </span>
-                            </button>
-                        </div>
-                        <div class="identity-copy">
-                            <p class="identity-name">Prajvin Erugu</p>
-                            <div class="hero-role">Entry-level Data Analyst</div>
-                            <p class="location">Hyderabad, India</p>
-                            <div class="eyebrow"><span class="availability-dot"></span> Open to entry-level opportunities</div>
-                            <div class="socials">
-                                <a aria-label="GitHub profile" href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 496 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg></a>
-                                <a aria-label="LinkedIn profile" href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg></a>
+                    <aside class="hero-aside">
+                        <figure class="profile-photo">
+                            <div class="portrait-shell" id="portrait-shell">
+                                <div class="portrait-placeholder" id="portrait-placeholder" aria-hidden="true"><span>Profile photo</span></div>
+                                <img id="portrait" src="vampie.JPG" alt="Portrait of Prajvin Erugu" hidden>
                             </div>
-                            <a class="rail-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prajvinerugu@gmail.com" rel="noopener noreferrer" target="_blank">Send an email <span aria-hidden="true">↗</span></a>
-                        </div>
-                        <div class="rail-foot">
-                            <span>HYDERABAD, IN</span>
-                            <span>2026</span>
+                            <figcaption>Prajvin Erugu</figcaption>
+                        </figure>
+                        <div class="hero-index" id="hero-index">
+                            <p>Selected projects</p>
+                            <button data-preview="0"><span>01</span><span>Retail customer retention</span><span aria-hidden="true">↗</span></button>
+                            <button data-preview="1"><span>02</span><span>SQL analysis &amp; optimization</span><span aria-hidden="true">↗</span></button>
+                            <button data-preview="2"><span>03</span><span>Financial risk analysis</span><span aria-hidden="true">↗</span></button>
                         </div>
                     </aside>
-                    <div class="snapshot" aria-label="Portfolio highlights">
-                        <div class="snapshot-card">
-                            <span class="snapshot-label">01 / Portfolio</span>
-                            <strong>08<span> projects</span></strong>
-                            <p>Analytics, reporting and applied ML</p>
-                        </div>
-                        <div class="snapshot-card">
-                            <span class="snapshot-label">02 / SQL project</span>
-                            <strong>30%</strong>
-                            <p>Reported query efficiency improvement</p>
-                        </div>
-                        <div class="snapshot-card">
-                            <span class="snapshot-label">03 / Security project</span>
-                            <strong>94%</strong>
-                            <p>Reported DoS detection accuracy</p>
-                        </div>
-                    </div>
-                </section>
-                <div class="shell about-intro">
-                    <section class="info-section reveal" id="about">
-                        <div class="info-label">
-                            <p class="kicker">01 / BACKGROUND</p>
-                            <h2>About me</h2>
-                        </div>
-                        <div class="about-copy">
-                            <p>I graduated with a B.Tech in Cyber Security from Hyderabad Institute of Technology and Management in 2025, after completing a diploma in Biomedical Engineering. I developed my focus on analytics through Internshala’s Data Analytics &amp; Data Science training (2025–2026).</p>
-                            <p>My projects have given me the opportunity to explore customer behaviour, financial risk and social media performance. I’m looking to apply that experience in a business environment, contribute to informed decisions and grow as an analyst.</p>
-                        </div>
-                    </section>
                 </div>
-                <div class="tool-band">
-                    <div class="shell toolkit">
-                        <span class="tool-title">TECHNICAL TOOLKIT</span>
-                        <div class="tool-list">
-                            <div class="tool">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                    <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                    <path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"></path>
-                                </svg>
-                                <span>Python</span>
-                            </div>
-                            <div class="tool">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                    <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                    <path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"></path>
-                                </svg>
-                                <span>SQL</span>
-                            </div>
-                            <div class="tool">
-                                <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
-                                    <rect fill="#E5A900" height="28" rx="2" width="10" x="18" y="2"></rect>
-                                    <rect fill="#F2C811" height="20" rx="2" width="10" x="10" y="10"></rect>
-                                    <rect fill="#F8D957" height="12" rx="2" width="10" x="2" y="18"></rect>
-                                </svg>
-                                <span>Power BI</span>
-                            </div>
-                            <div class="tool">
-                                <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
-                                    <rect fill="#21A366" height="26" rx="2" width="20" x="10" y="3"></rect>
-                                    <path d="M16 9h12M16 15h12M16 21h12M22 5v22" opacity=".5" stroke="#fff"></path>
-                                    <rect fill="#107C41" height="18" rx="2" width="16" x="2" y="7"></rect>
-                                    <path d="m6 12 8 8m0-8-8 8" stroke="white" stroke-width="2"></path>
-                                </svg>
-                                <span>Excel</span>
-                            </div>
-                            <div class="tool">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                    <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                    <path d="M439.55 236.05L244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"></path>
-                                </svg>
-                                <span>Git</span>
-                            </div>
-                        </div>
+                <div class="hero-bottom">
+                    <p class="hero-intro">I work with Python, SQL, Excel and Power BI to explore data, build dashboards and communicate useful findings.</p>
+                    <div class="actions">
+                        <a class="btn primary magnetic" href="#projects">View Projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+                        <a class="btn magnetic" href="resume.pdf" download>Download Resume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></a>
                     </div>
                 </div>
-                <section class="work-section" id="projects">
-                    <div class="shell">
-                        <div class="section-heading reveal">
-                            <div>
-                                <p class="kicker">02 / WORK</p>
-                                <h2>Selected projects</h2>
-                            </div>
-                            <p>Selected work in data analytics, reporting, machine learning and cyber security.</p>
-                        </div>
-                        <div class="filter-row">
-                            <div aria-label="Filter projects" class="filters" hidden="" role="group">
-                                <button aria-pressed="true" class="filter" data-filter="all">All</button>
-                                <button aria-pressed="false" class="filter" data-filter="analytics">Analytics</button>
-                                <button aria-pressed="false" class="filter" data-filter="bi">BI &amp; reporting</button>
-                                <button aria-pressed="false" class="filter" data-filter="ml">Machine learning</button>
-                                <button aria-pressed="false" class="filter" data-filter="security">Cyber security</button>
-                            </div>
-                            <span aria-live="polite" id="filter-status">08 projects</span>
-                        </div>
-                        <div class="project-grid">
-                            <article class="project reveal featured" data-category="bi analytics">
-                                <div class="project-top">
-                                    <span class="project-num">01</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
-                                            <rect fill="#E5A900" height="28" rx="2" width="10" x="18" y="2"></rect>
-                                            <rect fill="#F2C811" height="20" rx="2" width="10" x="10" y="10"></rect>
-                                            <rect fill="#F8D957" height="12" rx="2" width="10" x="2" y="18"></rect>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Power BI / Customer analytics</span>
-                                    <div aria-label="Dashboard scope: four measures" class="feature-figure">
-                                        <div class="feature-caption">
-                                            <span>Dashboard scope</span>
-                                            <span>04</span>
-                                        </div>
-                                        <div class="feature-measures">
-                                            <span><i>01</i> Customer lifetime value</span>
-                                            <span><i>02</i> Repeat purchase rate</span>
-                                            <span><i>03</i> Customer churn rate</span>
-                                            <span><i>04</i> Promotion uplift</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-body">
-                                    <p class="featured-label">Featured project</p>
-                                    <p class="project-date">Nov 2025</p>
-                                    <h3>Retail Customer Retention Analytics</h3>
-                                    <p class="description">Built interactive Power BI dashboards to analyze customer retention, churn, repeat purchases, loyalty tiers and promotion performance.</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Power BI</li>
-                                        <li>DAX</li>
-                                        <li>Power Query</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Cleaned and transformed data in Power Query and created DAX measures for churn rate, repeat rate and customer lifetime value (CLV).</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="analytics">
-                                <div class="project-top">
-                                    <span class="project-num">02</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">SQL / Data analysis</span>
-                                </div>
-                                <div class="project-body">
-                                    <p class="project-date">2025–2026</p>
-                                    <h3>SQL Data Analysis &amp; Query Optimization</h3>
-                                    <p class="description">Used joins, subqueries, CTEs and aggregations to clean, validate and summarize relational data for analytical reporting.</p>
-                                    <p class="metric">30% improvement in query execution efficiency · reported project result</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>SQL</li>
-                                        <li>MySQL</li>
-                                        <li>CTEs</li>
-                                        <li>Query optimization</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Applied SQL tuning to improve query execution efficiency and support faster analytical reporting.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="analytics">
-                                <div class="project-top">
-                                    <span class="project-num">03</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64L0 400c0 44.2 35.8 80 80 80l400 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 416c-8.8 0-16-7.2-16-16L64 64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L240 221.3l57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Python / Financial analytics</span>
-                                </div>
-                                <div class="project-body">
-                                    <p class="project-date">Mar 2026</p>
-                                    <h3>Financial Risk Analysis</h3>
-                                    <p class="description">Performed transaction-level EDA, data preprocessing and anomaly analysis to identify overdraft patterns and financial risk indicators.</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Python</li>
-                                        <li>Pandas</li>
-                                        <li>NumPy</li>
-                                        <li>EDA</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Created statistical summaries and visualizations to communicate suspicious transaction trends and risk patterns.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="analytics bi">
-                                <div class="project-top">
-                                    <span class="project-num">04</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM160 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm128-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm64 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM480 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Excel / Reporting</span>
-                                </div>
-                                <div class="project-body">
-                                    <p class="project-date">Oct 2025</p>
-                                    <h3>Tesla Social Media Analytics</h3>
-                                    <p class="description">Cleaned cross-platform social media datasets and analyzed engagement rates, follower growth, content types and hashtag performance.</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Excel</li>
-                                        <li>PivotTables</li>
-                                        <li>Excel formulas</li>
-                                        <li>Data cleaning</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Used Excel formulas, PivotTables and charts to identify high-performing platforms and support campaign reporting.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="ml security">
-                                <div class="project-top">
-                                    <span class="project-num">05</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Machine learning / Security</span>
-                                </div>
-                                <div class="project-body">
-                                    <p class="project-date">2024</p>
-                                    <h3>Real-Time DoS Attack Detection Tool</h3>
-                                    <p class="description">Extracted network traffic features and built ensemble classification models to detect denial-of-service (DoS) attacks.</p>
-                                    <p class="metric">94% detection accuracy · reported project result</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Python</li>
-                                        <li>Scapy</li>
-                                        <li>Flask</li>
-                                        <li>Machine learning</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Implemented a live Flask monitoring interface with automated alerts to display detection events.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="analytics ml">
-                                <div class="project-top">
-                                    <span class="project-num">06</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M253.3 35.1c6.1-11.8 1.5-26.3-10.2-32.4s-26.3-1.5-32.4 10.2L117.6 192 32 192c-17.7 0-32 14.3-32 32s14.3 32 32 32L83.9 463.5C91 492 116.6 512 146 512L430 512c29.4 0 55-20 62.1-48.5L544 256c17.7 0 32-14.3 32-32s-14.3-32-32-32l-85.6 0L365.3 12.9C359.2 1.2 344.7-3.4 332.9 2.7s-16.3 20.6-10.2 32.4L404.3 192l-232.6 0L253.3 35.1zM192 304l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16s16 7.2 16 16zm96-16c8.8 0 16 7.2 16 16l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16zm128 16l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16s16 7.2 16 16z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Python / Customer analytics</span>
-                                </div>
-                                <div class="project-body">
-                                    <p class="project-date">Additional work</p>
-                                    <h3>Market Basket Analysis</h3>
-                                    <p class="description">Investigated product co-purchase patterns in e-commerce data to identify product associations and customer segments.</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Python</li>
-                                        <li>Apriori</li>
-                                        <li>Clustering</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Used association rules and support and confidence measures to evaluate frequently purchased product combinations.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="ml security">
-                                <div class="project-top">
-                                    <span class="project-num">07</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0l57.4-43c23.9-59.8 79.7-103.3 146.3-109.8l13.9-10.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176 0 384c0 35.3 28.7 64 64 64l296.2 0C335.1 417.6 320 378.5 320 336c0-5.6 .3-11.1 .8-16.6l-26.4 19.8zM640 336a144 144 0 1 0 -288 0 144 144 0 1 0 288 0zm-76.7-43.3c6.2 6.2 6.2 16.4 0 22.6l-72 72c-6.2 6.2-16.4 6.2-22.6 0l-40-40c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L480 353.4l60.7-60.7c6.2-6.2 16.4-6.2 22.6 0z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">NLP / Security</span>
-                                </div>
-                                <div class="project-body">
-                                    <p class="project-date">Additional work</p>
-                                    <h3>Phishing Detection System</h3>
-                                    <p class="description">Classified email and SMS messages using text preprocessing and logistic regression, with a Flask interface for checking messages.</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>NLP</li>
-                                        <li>Flask</li>
-                                        <li>Logistic regression</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Preprocessed message text and used a classification model to distinguish phishing messages from legitimate ones.</p>
-                                    </details>
-                                </div>
-                            </article>
-                            <article class="project reveal" data-category="security">
-                                <div class="project-top">
-                                    <span class="project-num">08</span>
-                                    <span class="project-icon">
-                                        <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                            <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                            <path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"></path>
-                                        </svg>
-                                    </span>
-                                    <span class="project-category">Cryptography / Security</span>
-                                </div>
-                                <div class="project-body">
-                                    <p class="project-date">Additional work</p>
-                                    <h3>Image Encryption System</h3>
-                                    <p class="description">Implemented a hybrid AES and RSA approach to protect image data and support secure transmission.</p>
-                                    <ul aria-label="Tools" class="tags">
-                                        <li>Python</li>
-                                        <li>AES</li>
-                                        <li>RSA</li>
-                                    </ul>
-                                    <details>
-                                        <summary>View project approach <span aria-hidden="true">+</span></summary>
-                                        <p>Combined symmetric encryption for image data with asymmetric encryption for key exchange.</p>
-                                    </details>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-                <div class="shell content">
-                    <section class="info-section" id="skills">
-                        <div class="info-label">
-                            <p class="kicker">03 / TOOLKIT</p>
-                            <h2>Technical skills</h2>
-                        </div>
-                        <div class="skill-list">
-                            <div class="skill-row reveal">
-                                <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                        <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                        <path d="M160 80c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-352zM0 272c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48L0 272zM368 96l32 0c26.5 0 48 21.5 48 48l0 288c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48z"></path>
-                                    </svg>
-                                </div>
-                                <h3>Data analysis</h3>
-                                <p>Data cleaning, validation, data transformation, exploratory data analysis (EDA), statistical analysis, data visualization</p>
-                            </div>
-                            <div class="skill-row reveal">
-                                <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                        <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                        <path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"></path>
-                                    </svg>
-                                </div>
-                                <h3>Python</h3>
-                                <p>Pandas, NumPy, Jupyter Notebook</p>
-                            </div>
-                            <div class="skill-row reveal">
-                                <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                        <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                        <path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"></path>
-                                    </svg>
-                                </div>
-                                <h3>SQL</h3>
-                                <p>MySQL, joins, subqueries, CTEs, window functions, aggregation, query optimization</p>
-                            </div>
-                            <div class="skill-row reveal">
-                                <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                        <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                        <path d="M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM160 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm128-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm64 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM480 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"></path>
-                                    </svg>
-                                </div>
-                                <h3>Business intelligence</h3>
-                                <p>Power BI, Power Query, DAX, data modeling, dashboards, KPI tracking, analytical reporting; Excel (PivotTables, formulas, charts)</p>
-                            </div>
-                            <div class="skill-row reveal">
-                                <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                        <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                        <path d="M184 0c30.9 0 56 25.1 56 56l0 400c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.6 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56l0-400c0-30.9 25.1-56 56-56z"></path>
-                                    </svg>
-                                </div>
-                                <h3>Machine learning</h3>
-                                <p>Scikit-learn, Logistic Regression, Random Forest, SVM</p>
-                            </div>
-                            <div class="skill-row reveal">
-                                <div class="skill-symbol">
-                                    <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg">
-                                        <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                        <path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"></path>
-                                    </svg>
-                                </div>
-                                <h3>Development &amp; tools</h3>
-                                <p>Git, Flask, Scapy</p>
-                            </div>
-                        </div>
-                    </section>
-                    <section class="info-section" id="education">
-                        <div class="info-label">
-                            <p class="kicker">04 / EDUCATION</p>
-                            <h2>Education &amp;<br/>training</h2>
-                        </div>
-                        <div class="edu-list">
-                            <article class="edu reveal">
-                                <p class="date">2022 — 2025</p>
-                                <h3>B.Tech in Cyber Security</h3>
-                                <p>Hyderabad Institute of Technology and Management</p>
-                            </article>
-                            <article class="edu reveal">
-                                <p class="date">2018 — 2022</p>
-                                <h3>Diploma in Biomedical Engineering</h3>
-                                <p>Government Institute of Electronics</p>
-                            </article>
-                            <article class="edu reveal">
-                                <p class="date">2025 — 2026</p>
-                                <h3>Data Analytics &amp; Data Science Training</h3>
-                                <p>Internshala · Applied Excel, Power BI, Python and machine learning in hands-on analysis and dashboard projects.</p>
-                            </article>
-                            <article class="edu reveal">
-                                <h3>Certifications</h3>
-                                <ul class="certs">
-                                    <li>SQL for Data Analysis</li>
-                                    <li>Power BI Visualization</li>
-                                    <li>Data Analysis with MS Excel</li>
-                                    <li>Python Data Preparation &amp; Analysis</li>
-                                </ul>
-                                <h3 class="publication-heading">Publications</h3>
-                                <ul class="publication-list">
-                                    <li>
-                                        <strong>Image Encryption Using Advanced Cryptographic Techniques</strong>
-                                        <span>IJRAR · 2024</span>
-                                    </li>
-                                    <li>
-                                        <strong>DoS Attack Detection Tool</strong>
-                                        <span>IJARESM · 2025</span>
-                                    </li>
-                                </ul>
-                            </article>
-                        </div>
-                    </section>
-                </div>
-                <section class="contact-section" id="contact">
-                    <div class="shell contact-inner">
-                        <div>
-                            <p class="kicker">05 / CONTACT</p>
-                            <h2>Let's connect</h2>
-                            <p>For entry-level analytics opportunities or questions about my projects, feel free to reach out.</p>
-                            <div class="email-options" aria-label="Other ways to email">
-                                <a href="mailto:prajvinerugu@gmail.com">Use email app</a>
-                                <button type="button" id="copy-email" hidden>Copy email address</button>
-                            </div>
-                            <p id="email-status" role="status" aria-live="polite"></p>
-                        </div>
-                        <div class="contact-links">
-                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prajvinerugu@gmail.com" rel="noopener noreferrer" target="_blank">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                                    <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                    <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path>
-                                </svg>
-                                <span><small>Email · Open in Gmail</small>prajvinerugu@gmail.com</span>
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                            <a aria-label="GitHub profile" href="https://github.com/prajvinerugu" rel="noopener noreferrer" target="_blank">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 496 512" xmlns="http://www.w3.org/2000/svg">
-                                    <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                    <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path>
-                                </svg>
-                                <span><small>GitHub</small>prajvinerugu</span>
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                            <a aria-label="LinkedIn profile" href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" rel="noopener noreferrer" target="_blank">
-                                <svg aria-hidden="true" class="icon" fill="currentColor" focusable="false" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                    <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
-                                    <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path>
-                                </svg>
-                                <span><small>LinkedIn</small>Prajvin Erugu</span>
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-                <footer class="shell">
-                    <span>© 2026 Prajvin Erugu</span>
-                    <a href="#home">Back to top ↑</a>
-                </footer>
+                <div class="hero-footer micro"><span>Hyderabad, India</span><a href="#about" aria-label="Go to About"><span>↓</span> About me</a></div>
             </div>
-        </main>
-        <script>
-            const root = document.documentElement, theme = document.querySelector('#theme');
-            function applyTheme(t) { root.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#080808' : '#ffffff'; theme.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); theme.setAttribute('aria-pressed', String(t === 'dark')); theme.innerHTML = t === 'dark' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5A8.6 8.6 0 0 1 8.5 4 8.6 8.6 0 1 0 20 15.5Z"/></svg>'; }
-            let saved = 'light';
-            try {
-                saved = localStorage.getItem('portfolio-mono-theme') || 'light';
+        </section>
+        <section id="about">
+            <div class="wrap split">
+                <div data-reveal><p class="section-id micro">About</p><h2>About me.</h2></div>
+                <div class="about-copy" data-reveal>
+                    <p>I graduated in Cyber Security from Hyderabad Institute of Technology and Management in 2025, after a diploma in Biomedical Engineering.</p>
+                    <p>Through Internshala’s Data Analytics &amp; Data Science training, I developed practical experience in data preparation, visualization and machine learning. I’m looking for an entry-level opportunity in analysis, reporting and business intelligence.</p>
+                    <div class="toolstrip" aria-label="Browse projects by tool"><button data-tool="python">Python ↗</button><button data-tool="sql">SQL ↗</button><button data-tool="power bi">Power BI ↗</button><button data-tool="excel">Excel ↗</button></div>
+                </div>
+            </div>
+        </section>
+        <section id="projects">
+            <div class="wrap">
+                <div class="section-head" data-reveal><div><p class="section-id micro">Projects</p><h2>Selected work.</h2></div><p class="muted">Eight projects in analytics, business intelligence and applied machine learning.</p></div>
+                <div class="filters" aria-label="Filter projects"><button class="filter" data-filter="all" aria-pressed="true">All projects</button><button class="filter" data-filter="analytics" aria-pressed="false">Analytics</button><button class="filter" data-filter="bi" aria-pressed="false">BI &amp; reporting</button><button class="filter" data-filter="ml" aria-pressed="false">Machine learning</button><button class="filter" data-filter="security" aria-pressed="false">Security</button><button id="tool-filter" class="filter" hidden aria-pressed="true"></button></div>
+                <div class="catalog"><input id="search" type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"><span id="count" class="micro muted" aria-live="polite"></span></div>
+                <div class="project-list" id="project-list"></div>
+                <noscript>Enable JavaScript to explore the project case studies.</noscript>
+            </div>
+        </section>
+        <section id="skills"><div class="wrap skill-layout"><div data-reveal><p class="section-id micro">Technical skills</p><h2>Tools &amp; methods.</h2></div><div id="skill-list" class="skill-list" data-reveal></div></div></section>
+        <section id="education"><div class="wrap split"><div data-reveal><p class="section-id micro">Background</p><h2>Education &amp; credentials.</h2></div><div class="timeline">
+            <article data-reveal><small class="micro">2025–2026</small><h3>Data Analytics &amp; Data Science Training</h3><p>Internshala</p></article>
+            <article data-reveal><small class="micro">2022–2025</small><h3>B.Tech in Cyber Security</h3><p>Hyderabad Institute of Technology and Management</p></article>
+            <article data-reveal><small class="micro">2018–2022</small><h3>Diploma in Biomedical Engineering</h3><p>Government Institute of Electronics</p></article>
+            <details data-reveal><summary>Certifications</summary><div class="detail-body"><p>SQL for Data Analysis<br>Power BI Visualization<br>Data Analysis with MS Excel<br>Python Data Preparation &amp; Analysis</p></div></details>
+            <details data-reveal><summary>Publications</summary><div class="detail-body"><p>Image Encryption Using Advanced Cryptographic Techniques — IJRAR (2024)</p><p>DoS Attack Detection Tool — IJARESM (2025)</p></div></details>
+        </div></div></section>
+        <section id="contact"><div class="wrap" data-reveal><p class="section-id micro">Contact</p><h2>Let’s talk.</h2><p class="contact-email">prajvinerugu@gmail.com</p><div class="actions"><a class="btn primary magnetic" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prajvinerugu@gmail.com" target="_blank" rel="noopener noreferrer">Send Email ↗</a><a class="btn magnetic" href="https://www.linkedin.com/in/prajvin-erugu-7698ba296/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn magnetic" href="https://github.com/prajvinerugu" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>
+    </main>
+    <footer><div class="wrap micro muted"><span>© 2026 Prajvin Erugu</span><a href="#top">Back to top ↑</a></div></footer>
+    <dialog id="case-study" aria-labelledby="case-title">
+        <div class="drawer-head"><span id="case-position" class="micro muted"></span><button class="icon-button" id="close-case" aria-label="Close case study"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="drawer-content" id="case-content">
+            <p id="case-topic" class="micro muted"></p><h2 id="case-title"></h2><p id="case-desc" class="muted"></p><img id="case-image" alt="Project screenshot" hidden><p id="case-result" class="result" hidden></p><p id="case-tags" class="tags"></p>
+            <div class="steps" aria-label="Project methodology"><button data-step="0" aria-pressed="true">Scope</button><button data-step="1" aria-pressed="false">Approach</button><button data-step="2" aria-pressed="false">Output</button><span class="step-indicator" aria-hidden="true"></span></div>
+            <p id="step-text" aria-live="polite"></p>
+            <div class="drawer-nav"><button id="prev" class="btn">← Previous</button><button id="next" class="btn primary">Next →</button></div>
+        </div>
+    </dialog>
+    <script>
+        const projects = [
+            {
+                        "title": "Retail Customer Retention Analytics",
+                        "topic": "Power BI / Customer analytics · Nov 2025",
+                        "desc": "Built interactive Power BI dashboards to analyze customer retention, churn, repeat purchases, loyalty tiers and promotion performance.",
+                        "approach": "Cleaned and transformed data in Power Query and created DAX measures for churn rate, repeat rate and customer lifetime value (CLV).",
+                        "result": "",
+                        "tools": [
+                                    "Power BI",
+                                    "DAX",
+                                    "Power Query"
+                        ],
+                        "cats": "bi analytics",
+                        "steps": [
+                                    "Customer retention, churn and repeat purchases.",
+                                    "Clean and transform data using Power Query; define DAX measures.",
+                                    "Interactive Power BI dashboards for loyalty, promotions and retention."
+                        ],
+                        "image": "projects/retail-retention.png"
+            },
+            {
+                        "title": "SQL Data Analysis & Query Optimization",
+                        "topic": "SQL / Data analysis · 2025–2026",
+                        "desc": "Used joins, subqueries, CTEs and aggregations to clean, validate and summarize relational data for analytical reporting.",
+                        "approach": "Applied SQL tuning to improve query execution efficiency and support faster analytical reporting.",
+                        "result": "30% improvement in query execution efficiency · reported project result",
+                        "tools": [
+                                    "SQL",
+                                    "MySQL",
+                                    "CTEs",
+                                    "Query optimization"
+                        ],
+                        "cats": "analytics",
+                        "steps": [
+                                    "Relational data for analytical reporting.",
+                                    "Use joins, CTEs, subqueries and aggregation; tune queries.",
+                                    "Summarized and validated data; reported 30% execution-efficiency improvement."
+                        ],
+                        "image": "projects/sql-optimization.png"
+            },
+            {
+                        "title": "Financial Risk Analysis",
+                        "topic": "Python / Financial analytics · Mar 2026",
+                        "desc": "Performed transaction-level EDA, data preprocessing and anomaly analysis to identify overdraft patterns and financial risk indicators.",
+                        "approach": "Created statistical summaries and visualizations to communicate suspicious transaction trends and risk patterns.",
+                        "result": "",
+                        "tools": [
+                                    "Python",
+                                    "Pandas",
+                                    "NumPy",
+                                    "EDA"
+                        ],
+                        "cats": "analytics",
+                        "steps": [
+                                    "Transaction-level financial data and overdraft patterns.",
+                                    "Preprocess data and explore anomalies using Pandas and NumPy.",
+                                    "Statistical summaries and visualizations of risk indicators."
+                        ],
+                        "image": "projects/financial-risk.png"
+            },
+            {
+                        "title": "Tesla Social Media Analytics",
+                        "topic": "Excel / Reporting · Oct 2025",
+                        "desc": "Cleaned cross-platform social media datasets and analyzed engagement rates, follower growth, content types and hashtag performance.",
+                        "approach": "Used Excel formulas, PivotTables and charts to identify high-performing platforms and support campaign reporting.",
+                        "result": "",
+                        "tools": [
+                                    "Excel",
+                                    "PivotTables",
+                                    "Excel formulas",
+                                    "Data cleaning"
+                        ],
+                        "cats": "analytics bi",
+                        "steps": [
+                                    "Cross-platform social media engagement and follower growth.",
+                                    "Clean data, calculate metrics with Excel formulas and PivotTables.",
+                                    "Charts and summaries for campaign reporting."
+                        ],
+                        "image": "projects/tesla-analytics.png"
+            },
+            {
+                        "title": "Real-Time DoS Attack Detection Tool",
+                        "topic": "Machine learning / Security · 2024",
+                        "desc": "Extracted network traffic features and built ensemble classification models to detect denial-of-service (DoS) attacks.",
+                        "approach": "Implemented a live Flask monitoring interface with automated alerts to display detection events.",
+                        "result": "94% detection accuracy · reported project result",
+                        "tools": [
+                                    "Python",
+                                    "Scapy",
+                                    "Flask",
+                                    "Machine learning"
+                        ],
+                        "cats": "ml security",
+                        "steps": [
+                                    "Network traffic and denial-of-service detection.",
+                                    "Extract traffic features and train ensemble classification models.",
+                                    "Flask monitoring interface and automated alerts; reported 94% detection accuracy."
+                        ],
+                        "image": "projects/dos-detection.png"
+            },
+            {
+                        "title": "Market Basket Analysis",
+                        "topic": "Python / Customer analytics",
+                        "desc": "Investigated product co-purchase patterns in e-commerce data to identify product associations and customer segments.",
+                        "approach": "Used association rules and support and confidence measures to evaluate frequently purchased product combinations.",
+                        "result": "",
+                        "tools": [
+                                    "Python",
+                                    "Apriori",
+                                    "Clustering"
+                        ],
+                        "cats": "analytics ml",
+                        "steps": [
+                                    "Product co-purchase patterns in e-commerce data.",
+                                    "Evaluate associations using support, confidence and Apriori.",
+                                    "Identify frequent product combinations and customer segments."
+                        ],
+                        "image": "projects/market-basket.png"
+            },
+            {
+                        "title": "Phishing Detection System",
+                        "topic": "NLP / Security",
+                        "desc": "Classified email and SMS messages using text preprocessing and logistic regression, with a Flask interface for checking messages.",
+                        "approach": "Preprocessed message text and used a classification model to distinguish phishing messages from legitimate ones.",
+                        "result": "",
+                        "tools": [
+                                    "NLP",
+                                    "Flask",
+                                    "Logistic regression"
+                        ],
+                        "cats": "ml security",
+                        "steps": [
+                                    "Email and SMS message classification.",
+                                    "Preprocess text and apply logistic regression.",
+                                    "A Flask interface for checking whether messages are phishing or legitimate."
+                        ],
+                        "image": "projects/phishing-detection.png"
+            },
+            {
+                        "title": "Image Encryption System",
+                        "topic": "Cryptography / Security",
+                        "desc": "Implemented a hybrid AES and RSA approach to protect image data and support secure transmission.",
+                        "approach": "Combined symmetric encryption for image data with asymmetric encryption for key exchange.",
+                        "result": "",
+                        "tools": [
+                                    "Python",
+                                    "AES",
+                                    "RSA"
+                        ],
+                        "cats": "security",
+                        "steps": [
+                                    "Protect image data during transmission.",
+                                    "Combine AES image encryption with RSA key exchange.",
+                                    "Hybrid encryption implementation for secure image transmission."
+                        ],
+                        "image": "projects/image-encryption.png"
             }
-            catch { }
-            applyTheme(saved === 'dark' ? 'dark' : 'light');
-            theme.addEventListener('click', () => { let next = root.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(next); try {
-                localStorage.setItem('portfolio-mono-theme', next);
-            }
-            catch { } });
-            const menu = document.querySelector('#menu'), nav = document.querySelector('#navigation');
-            function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
-            menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
-            nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) {
-                closeMenu();
-                menu.focus();
-            } });
-            const filters = [...document.querySelectorAll('.filter')], projects = [...document.querySelectorAll('.project')];
-            document.querySelector('.filters').hidden = false;
-            filters.forEach(b => b.addEventListener('click', () => { let n = 0; filters.forEach(x => x.setAttribute('aria-pressed', String(x === b))); projects.forEach(p => { const show = b.dataset.filter === 'all' || p.dataset.category.split(' ').includes(b.dataset.filter); p.hidden = !show; if (show) {
-                n++;
-                p.classList.remove('waiting');
-                p.classList.add('visible');
-            } }); document.querySelector('#filter-status').textContent = String(n).padStart(2, '0') + ' project' + (n === 1 ? '' : 's'); }));
-            const links = [...nav.querySelectorAll('a')], targets = links.map(a => document.querySelector(a.hash));
-            let ticking = false;
-            function update() { let i = 0; targets.forEach((t, j) => { if (t.getBoundingClientRect().top <= innerHeight * .32)
-                i = j; }); links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); let max = document.documentElement.scrollHeight - innerHeight; document.querySelector('.progress').style.transform = 'scaleX(' + (max ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ')'; ticking = false; }
-            addEventListener('scroll', () => { if (!ticking) {
-                ticking = true;
-                requestAnimationFrame(update);
-            } }, { passive: true });
-            addEventListener('resize', update);
-            update();
-
-            // Copy the public contact address; no email is sent automatically.
-            const copyEmail = document.querySelector('#copy-email');
-            const emailStatus = document.querySelector('#email-status');
-            copyEmail.hidden = false;
-            copyEmail.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText('prajvinerugu@gmail.com');
-                    emailStatus.textContent = 'Email address copied.';
-                } catch (error) {
-                    emailStatus.textContent = 'Please select and copy the email address shown here: prajvinerugu@gmail.com';
-                }
+];
+        const skills = [
+            { name: 'Data analysis', short: 'Python, statistics and exploratory analysis', detail: 'Data preparation, validation, transformation, Pandas, NumPy, Jupyter Notebook and exploratory analysis.', links: [2, 5] },
+            { name: 'SQL', short: 'Relational data and query optimization', detail: 'MySQL, joins, subqueries, CTEs, window functions, aggregation and query optimization.', links: [1] },
+            { name: 'BI & reporting', short: 'Power BI, DAX and Microsoft Excel', detail: 'Data modeling, Power Query, KPI tracking, dashboards, Excel PivotTables, formulas and charts.', links: [0, 3] },
+            { name: 'Machine learning', short: 'Classification and applied analytics', detail: 'Scikit-learn, Logistic Regression, Random Forest, SVM, Flask and Scapy.', links: [4, 6] }
+        ];
+        const $ = id => document.getElementById(id);
+        const root = document.documentElement;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const fine = matchMedia('(hover:hover) and (pointer:fine)');
+        const storage = { get(key) { try { return localStorage.getItem(key); } catch {} }, set(key,value) { try { localStorage.setItem(key,value); } catch {} } };
+        let paused = storage.get('dataflow-motion') === 'off';
+        const off = () => paused || reduced.matches;
+        const esc = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const portrait = $('portrait');
+        function portraitState() { const loaded = !!portrait.naturalWidth; portrait.hidden = !loaded; $('portrait-placeholder').hidden = loaded; $('hero-index').hidden = true; }
+        portrait.onload = portrait.onerror = portraitState;
+        if (portrait.complete) portraitState();
+        $('menu').onclick = () => { $('menu').setAttribute('aria-expanded',String($('nav').classList.toggle('open'))); };
+        $('nav').onclick = () => { $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded','false'); };
+        let shown = projects.map((_,i) => i), category = 'all', tool = '', active = 0, opener;
+        function loadShot(img,src) { img.hidden = true; img.onload = () => img.hidden = false; img.onerror = () => img.hidden = true; img.src = src; if(img.complete && img.naturalWidth) img.hidden = false; }
+        const projectObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                if (!off()) entry.target.classList.add('project-seen');
+                projectObserver.unobserve(entry.target);
             });
-
-            // Motion enhancement. Content and native controls remain usable without JavaScript.
-            (() => {
-                const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-                const active = () => !reduced.matches;
-                const all = (q, el = document) => [...el.querySelectorAll(q)];
-                const enable = () => root.classList.toggle('motion-ready', active());
-                enable();
-                all('.tool, .feature-measures>span').forEach((el, i) => el.style.setProperty('--i', el.matches('.tool') ? all('.tool').indexOf(el) : all('.feature-measures>span').indexOf(el)));
-                all('.section-heading, .filter-row, #skills .info-label, #education .info-label, .contact-inner>div').forEach(el => el.classList.add('reveal'));
-                let observer;
-                function setupReveal() {
-                    observer?.disconnect();
-                    const items = all('.reveal');
-                    items.forEach(el => { el.classList.remove('waiting'); el.classList.add('visible'); });
-                    if (!active() || !('IntersectionObserver' in window))
-                        return;
-                    observer = new IntersectionObserver(entries => {
-                        let i = 0;
-                        entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach(e => {
-                            e.target.style.setProperty('--reveal-delay', Math.min(i++ * 65, 195) + 'ms');
-                            e.target.classList.remove('waiting');
-                            e.target.classList.add('visible');
-                            observer.unobserve(e.target);
-                        });
-                    }, { threshold: .03, rootMargin: '0px 0px 0px 0px' });
-                    items.forEach(el => { if (!el.hidden && el.getBoundingClientRect().top > innerHeight) {
-                        el.classList.remove('visible');
-                        el.classList.add('waiting');
-                        observer.observe(el);
-                    } });
+        }, { threshold: .12 });
+        function render() {
+            projectObserver.disconnect();
+            const q = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            shown = projects.map((_,i)=>i).filter(i => {
+                const p = projects[i];
+                return (category === 'all' || (category === 'tool' ? p.tools.some(t=>t.toLowerCase().includes(tool)) : p.cats.split(' ').includes(category))) && q.every(word => `${p.title} ${p.topic} ${p.desc} ${p.tools.join(' ')}`.toLowerCase().includes(word));
+            });
+            $('count').textContent = `${shown.length} of ${projects.length} projects`;
+            $('project-list').innerHTML = shown.map((i,j) => {
+                const p = projects[i];
+                return `<button class="project" style="--delay:${j%3*80}ms" data-index="${i}">
+                    <span class="project-number">${String(i+1).padStart(2,'0')}</span>
+                    <span class="project-name"><span class="project-topic micro">${esc(p.topic)}</span><span class="project-title">${esc(p.title)}</span><img alt="" hidden></span>
+                    <span class="project-copy"><span class="desc">${esc(p.desc)}</span>${p.result?`<span class="result">${esc(p.result)}</span>`:''}<span class="tags">${esc(p.tools.join(' · '))}</span></span>
+                    <span class="project-arrow" aria-hidden="true">↗</span>
+                </button>`;
+            }).join('') || '<p class="muted">No matching projects. Try another search or filter.</p>';
+            $('project-list').querySelectorAll('.project').forEach(b => { loadShot(b.querySelector('img'),projects[+b.dataset.index].image); projectObserver.observe(b); });
+        }
+        function filter(key,newTool='') {
+            category = key; tool = newTool;
+            $('tool-filter').hidden = key !== 'tool'; $('tool-filter').textContent = `${newTool === 'power bi' ? 'Power BI' : newTool.toUpperCase()} ×`;
+            document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter === key)));
+            render();
+        }
+        $('search').oninput = render;
+        document.querySelector('.filters').onclick = e => { const b = e.target.closest('[data-filter]'); if(b) filter(b.dataset.filter); };
+        $('tool-filter').onclick = () => filter('all');
+        document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{ $('search').value=''; filter('tool',b.dataset.tool); $('projects').scrollIntoView({behavior:off()?'instant':'smooth'}); });
+        function animate(el) { if(off()) return; el.classList.remove('project-enter'); void el.offsetWidth; el.classList.add('project-enter'); }
+        function step(i) {
+            document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===i)));
+            document.querySelector('.steps').style.setProperty('--step-offset',`calc(${i*100}% + ${i*4}px)`);
+            $('step-text').textContent = i === 1 ? projects[active].approach : projects[active].steps[i]; animate($('step-text'));
+        }
+        function showCase(i) {
+            if(!shown.includes(i)) return;
+            active = i; const p = projects[i];
+            $('case-position').textContent = `Project ${String(i+1).padStart(2,'0')} / 08`;
+            $('case-topic').textContent = p.topic; $('case-title').textContent = p.title; $('case-desc').textContent = p.desc;
+            $('case-result').textContent = p.result; $('case-result').hidden = !p.result;
+            $('case-tags').textContent = p.tools.join(' · '); loadShot($('case-image'),p.image);
+            $('prev').disabled = shown.indexOf(i) === 0; $('next').disabled = shown.indexOf(i) === shown.length-1;
+            step(0); $('case-study').scrollTop = 0; animate($('case-content'));
+        }
+        function openCase(i,button) { opener = button; showCase(i); if(!$('case-study').open) $('case-study').showModal(); document.body.style.overflow='hidden'; $('close-case').focus(); }
+        document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{ $('search').value='';filter('all');openCase(+b.dataset.preview,b); });
+        $('project-list').onclick = e => { const b=e.target.closest('[data-index]'); if(b) openCase(+b.dataset.index,b); };
+        $('close-case').onclick = () => $('case-study').close();
+        $('case-study').addEventListener('close',()=>{ document.body.style.overflow=''; opener?.focus(); });
+        $('case-study').addEventListener('click',e=>{ if(e.target===$('case-study') && e.clientX<$('case-study').getBoundingClientRect().left) $('case-study').close(); });
+        $('prev').onclick=()=>showCase(shown[shown.indexOf(active)-1]); $('next').onclick=()=>showCase(shown[shown.indexOf(active)+1]);
+        document.querySelector('.steps').onclick=e=>{ const b=e.target.closest('[data-step]'); if(b) step(+b.dataset.step); };
+        $('skill-list').innerHTML = skills.map(s=>`<details><summary>${esc(s.name)}</summary><div class="detail-body"><p><strong>${esc(s.short)}</strong></p><p>${esc(s.detail)}</p><div class="related">${s.links.map(i=>`<button data-related="${i}">${esc(projects[i].title)} ↗</button>`).join('')}</div></div></details>`).join('');
+        $('skill-list').onclick=e=>{const b=e.target.closest('[data-related]'); if(b){$('search').value='';filter('all');openCase(+b.dataset.related,b);}};
+        const observer = new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){if(!off()) entry.target.classList.add('reveal');observer.unobserve(entry.target);}});},{threshold:.12});
+        document.querySelectorAll('[data-reveal]').forEach((el,i)=>{el.style.setProperty('--delay',`${i%3*80}ms`);observer.observe(el);});
+        function scrollState() {
+            const max = document.documentElement.scrollHeight-innerHeight;
+            $('reading').style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;
+            const timeline=document.querySelector('.timeline');
+            const tr=timeline.getBoundingClientRect();
+            timeline.style.setProperty('--timeline-progress',Math.max(0,Math.min(1,(innerHeight*.75-tr.top)/Math.max(1,tr.height))));
+            let current=''; document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.35) current=s.id;});
+            document.querySelectorAll('nav a').forEach(a=>{if(a.hash===`#${current}`)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+        }
+        addEventListener('scroll',scrollState,{passive:true}); scrollState();
+        document.addEventListener('pointermove',e=>{
+            if(off()||!fine.matches)return;
+            const b=e.target.closest('.project'); if(b){const r=b.getBoundingClientRect(); b.style.setProperty('--mx',`${(e.clientX-r.left)/r.width*100}%`);b.style.setProperty('--my',`${(e.clientY-r.top)/r.height*100}%`);}
+            $('portrait').style.setProperty('--px',`${(e.clientX/innerWidth-.5)*12}px`); $('portrait').style.setProperty('--py',`${(e.clientY/innerHeight-.5)*12}px`);
+        },{passive:true});
+        document.querySelectorAll('.magnetic').forEach(b=>{b.addEventListener('pointermove',e=>{if(off()||!fine.matches)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.18}px)`;});b.addEventListener('pointerleave',()=>b.style.transform='');});
+        document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn'); if(!b||off())return;const r=b.getBoundingClientRect();const dot=document.createElement('span');dot.className='ripple';dot.style.left=`${e.clientX-r.left-5}px`;dot.style.top=`${e.clientY-r.top-5}px`;b.append(dot);dot.addEventListener('animationend',()=>dot.remove(),{once:true});});
+        // Conceptual data-flow illustration. No numerical series or simulated project results.
+        // Particles travel from scattered inputs into clean, aligned output streams.
+        const canvas = $('atmosphere'), ctx = canvas.getContext('2d');
+        let w = 0, h = 0, frame = 0, time = 0, last = 0;
+        let pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, active: false };
+        const pulses = [];
+        const N = 19, TAU = Math.PI * 2;
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const paths = Array.from({length: N}, (_, i) => ({
+            i, phase: i * 1.618, speed: .065 + (i % 5) * .009,
+            offset: (i - (N - 1) / 2) / (N - 1)
+        }));
+        function size() {
+            w = innerWidth; h = innerHeight;
+            const d = Math.min(devicePixelRatio || 1, 1.6);
+            canvas.width = Math.round(w * d); canvas.height = Math.round(h * d);
+            if (ctx) ctx.setTransform(d, 0, 0, d, 0, 0);
+            if (!pointer.active) { pointer.x = pointer.tx = w * .7; pointer.y = pointer.ty = h * .45; }
+            draw(time);
+        }
+        function position(line, u, t) {
+            const a = line.offset, mobile = w < 650;
+            const left = w * (mobile ? .08 : .34), span = w * (mobile ? 1.15 : .77);
+            const x = left + span * u;
+            const center = h * (.49 - .07 * Math.sin(u * 3.2));
+            const spacing = h * (mobile ? .56 : .69);
+            const spread = (1 - u) ** 2 * 1.0 + .12 + .34 * u;
+            let y = center + a * spacing * spread;
+            // Irregular input channels become aligned through a conceptual processing stage.
+            y += Math.sin(u * 7.5 + line.phase + t * .85) * (1-u)**2 * h * .078;
+            y += Math.sin(u * 4.5 - t * .8) * 17 * Math.sin(Math.PI*u);
+            const dx = x - pointer.x, dy = y - pointer.y;
+            const reach = Math.min(245, w * .4), r2 = dx*dx + dy*dy;
+            const force = Math.exp(-r2 / (reach*reach)) * pointer.strength;
+            // The nearby stream bends and follows the pointer, without moving page content.
+            y += clamp(-dy * .8, -115, 115) * force;
+            let xx = x + clamp(-dx * .22, -42, 42) * force;
+            // Clicks launch a traveling disturbance along the channels.
+            for (const p of pulses) {
+                const age = t-p.t, dist = Math.hypot(x-p.x, y-p.y), front = age * 340;
+                const bump = Math.exp(-(((dist-front)/43)**2)) * (1-age/1.35) * 42;
+                y += bump * Math.sin(line.phase + age*9);
+                xx += bump * .18;
+            }
+            return [xx,y];
+        }
+        function draw(t) {
+            if (!ctx || !w || !h) return;
+            ctx.clearRect(0,0,w,h); ctx.fillStyle = '#000'; ctx.fillRect(0,0,w,h);
+            // Light is concentrated behind the data flow, not behind the main text.
+            const g = ctx.createRadialGradient(w*.75,h*.46,0,w*.75,h*.46,Math.max(w*.48,h*.6));
+            g.addColorStop(0,'#161616'); g.addColorStop(.53,'#090909'); g.addColorStop(1,'#000');
+            ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+            for(let j=pulses.length-1;j>=0;j--) if(t-pulses[j].t>1.35) pulses.splice(j,1);
+            for(const line of paths) {
+                const points = Array.from({length: 61},(_,k)=>position(line,k/60,t));
+                ctx.beginPath(); points.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));
+                const lineGradient = ctx.createLinearGradient(w*.25,0,w,0);
+                lineGradient.addColorStop(0,'rgba(210,210,210,0)');
+                lineGradient.addColorStop(.43,`rgba(200,200,200,${.12+(line.i%4)*.025})`);
+                lineGradient.addColorStop(.78,'rgba(225,225,225,.37)');
+                lineGradient.addColorStop(1,'rgba(210,210,210,.11)');
+                ctx.strokeStyle=lineGradient; ctx.lineWidth=line.i%5===0?1.4:.75; ctx.stroke();
+                // Small packets travel continuously; bright segments make flow direction visible.
+                for(let j=0;j<4;j++) {
+                    const u=(t*line.speed+j/4+line.phase*.037)%1;
+                    const [x,y]=position(line,u,t), [x0,y0]=position(line,Math.max(0,u-.025),t);
+                    const alpha=Math.sin(Math.PI*u)*(.56+(line.i%3)*.12);
+                    ctx.strokeStyle=`rgba(242,242,242,${alpha})`;ctx.lineWidth=1.5;
+                    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke();
+                    ctx.fillStyle=`rgba(248,248,248,${alpha})`;ctx.beginPath();ctx.arc(x,y,line.i%4===0?2:1.25,0,TAU);ctx.fill();
                 }
-                setupReveal();
-                let filterAnimations = [];
-                all('.filter').forEach(btn => btn.addEventListener('click', () => {
-                    filterAnimations.forEach(a => a.cancel());
-                    filterAnimations = [];
-                    if (!active() || !Element.prototype.animate)
-                        return;
-                    all('.project:not([hidden])').filter(el => el.getBoundingClientRect().top < innerHeight + 80 && el.getBoundingClientRect().bottom > 0).forEach((el, i) => {
-                        el.style.setProperty('--reveal-delay', '0ms');
-                        filterAnimations.push(el.animate([{ opacity: .35, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: Math.min(i * 45, 180), easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
-                    });
-                }));
-                // Animate native details in both directions; keyboard activation still uses summary.
-                const accordions = [];
-                all('.project details').forEach(detail => {
-                    const summary = detail.querySelector('summary');
-                    const panel = document.createElement('div');
-                    panel.className = 'approach-panel';
-                    [...detail.children].filter(el => el !== summary).forEach(el => panel.append(el));
-                    detail.append(panel);
-                    let animation = null, target = detail.open;
-                    const settle = () => { animation?.cancel(); animation = null; panel.style.removeProperty('overflow'); detail.open = target; };
-                    accordions.push(settle);
-                    summary.addEventListener('click', e => {
-                        if (!active() || !Element.prototype.animate)
-                            return;
-                        e.preventDefault();
-                        const start = detail.open ? panel.getBoundingClientRect().height : 0;
-                        animation?.cancel();
-                        target = !target;
-                        detail.open = true;
-                        const end = target ? panel.scrollHeight : 0;
-                        panel.style.overflow = 'hidden';
-                        animation = panel.animate([{ height: start + 'px', opacity: target && start === 0 ? 0 : 1 }, { height: end + 'px', opacity: target ? 1 : 0 }], { duration: 330, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
-                        animation.onfinish = settle;
-                    });
-                    detail.addEventListener('toggle', () => { if (!animation)
-                        target = detail.open; });
-                });
-                reduced.addEventListener?.('change', () => { enable(); filterAnimations.forEach(a => a.cancel()); accordions.forEach(fn => fn()); setupReveal(); });
-            })();
-
-            // Flip the portrait on tap, click or native keyboard button activation.
-            // Keep the alternate image hidden from screen readers until it is shown.
-            (() => {
-                const card = document.querySelector('#portrait-flip');
-                const front = card.querySelector('.portrait-front');
-                const back = card.querySelector('.portrait-back');
-
-                let turnTimer;
-                card.addEventListener('click', () => {
-                    clearTimeout(turnTimer);
-                    card.classList.remove('is-turning');
-                    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                        // Restart the page-shadow animation if clicked again mid-turn.
-                        void card.offsetWidth;
-                        card.classList.add('is-turning');
-                        turnTimer = setTimeout(() => card.classList.remove('is-turning'), 820);
-                    }
-                    const flipped = card.getAttribute('aria-pressed') !== 'true';
-                    card.setAttribute('aria-pressed', String(flipped));
-                    front.setAttribute('aria-hidden', String(flipped));
-                    back.setAttribute('aria-hidden', String(!flipped));
-                    card.setAttribute('aria-label', flipped ? 'Show original profile image' : 'Show alternate profile image');
-                });
-            })();
-
-            // Small monochrome ripple on intentional taps/clicks.
-            // Native click events prevent the effect from firing during a scroll.
-            (() => {
-                const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-                const interactive = [
-                    '.portrait-flip', '.button', '.filter', '.theme', '.menu',
-                    '.rail-email', '.header-contact', '.socials a', '.contact-links a',
-                    '.project details summary', '.email-options a', '.email-options button',
-                    '#navigation a'
-                ].join(', ');
-
-                document.querySelectorAll(interactive).forEach(element => {
-                    element.classList.add('touch-feedback');
-                });
-
-                let currentRipple = null;
-
-                function clearRipple() {
-                    if (currentRipple) {
-                        currentRipple.remove();
-                        currentRipple = null;
-                    }
-                }
-
-                document.addEventListener('click', event => {
-                    const target = event.composedPath().find(element =>
-                        element instanceof Element && element.matches(interactive));
-
-                    if (!target || target.matches('.portrait-flip') || reducedMotion.matches ||
-                        !Element.prototype.animate || event.detail === 0) {
-                        return;
-                    }
-
-                    const rect = target.getBoundingClientRect();
-                    if (!rect.width || !rect.height) return;
-
-                    clearRipple();
-                    const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-                    const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
-                    const diameter = 2 * Math.hypot(Math.max(x, rect.width - x),
-                        Math.max(y, rect.height - y));
-
-                    const layer = document.createElement('span');
-                    layer.className = 'touch-ripple-layer';
-                    layer.setAttribute('aria-hidden', 'true');
-                    Object.assign(layer.style, {
-                        left: rect.left + 'px',
-                        top: rect.top + 'px',
-                        width: rect.width + 'px',
-                        height: rect.height + 'px',
-                        borderRadius: getComputedStyle(target).borderRadius
-                    });
-
-                    document.body.append(layer);
-                    currentRipple = layer;
-
-                    // Two expanding rings give the feel of a ripple on water.
-                    [0, 95].forEach((delay, index) => {
-                        const wave = document.createElement('span');
-                        wave.className = 'touch-ripple-wave';
-                        Object.assign(wave.style, {
-                            width: diameter + 'px',
-                            height: diameter + 'px',
-                            left: x - diameter / 2 + 'px',
-                            top: y - diameter / 2 + 'px'
-                        });
-                        layer.append(wave);
-                        const animation = wave.animate([
-                            { transform: 'scale(.08)', opacity: .65 },
-                            { transform: 'scale(.48)', opacity: .38, offset: .45 },
-                            { transform: 'scale(1)', opacity: 0 }
-                        ], { duration: 580, delay, easing: 'ease-out', fill: 'backwards' });
-                        if (index === 1) {
-                            animation.onfinish = () => {
-                                layer.remove();
-                                if (currentRipple === layer) currentRipple = null;
-                            };
-                        }
-                    });
-                });
-
-                window.addEventListener('scroll', clearRipple, { passive: true });
-                window.addEventListener('resize', clearRipple);
-                reducedMotion.addEventListener?.('change', clearRipple);
-            })();
-
-            // Decorative interaction layer. No scroll hijacking or external library.
-            (() => {
-                const header = document.querySelector('header');
-                const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-                const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-                let headerFrame = 0;
-                const refreshHeader = () => {
-                    header.classList.toggle('is-scrolled', window.scrollY > 12);
-                    headerFrame = 0;
-                };
-                window.addEventListener('scroll', () => {
-                    if (!headerFrame) headerFrame = requestAnimationFrame(refreshHeader);
-                }, { passive: true });
-                refreshHeader();
-
-                document.querySelectorAll('.project').forEach(project => {
-                    let pointerFrame = 0;
-                    let x = 0, y = 0;
-                    const clearSpotlight = () => {
-                        cancelAnimationFrame(pointerFrame);
-                        pointerFrame = 0;
-                        project.classList.remove('spotlight-active');
-                    };
-                    project.addEventListener('pointermove', event => {
-                        if (reduced.matches || !finePointer.matches || event.pointerType === 'touch') return;
-                        x = event.clientX;
-                        y = event.clientY;
-                        if (pointerFrame) return;
-                        pointerFrame = requestAnimationFrame(() => {
-                            pointerFrame = 0;
-                            const rect = project.getBoundingClientRect();
-                            project.style.setProperty('--spot-x', (x - rect.left) + 'px');
-                            project.style.setProperty('--spot-y', (y - rect.top) + 'px');
-                            project.classList.add('spotlight-active');
-                        });
-                    }, { passive: true });
-                    project.addEventListener('pointerleave', clearSpotlight);
-                    reduced.addEventListener?.('change', clearSpotlight);
-                    finePointer.addEventListener?.('change', clearSpotlight);
-                });
-            })();
-        </script>
-    </body>
+            }
+            for(const p of pulses) {
+                const age=t-p.t, fade=(1-age/1.35)**2;
+                // A brief, local feedback pulse, then the energy travels through the lines.
+                ctx.strokeStyle=`rgba(238,238,238,${fade*.6})`;ctx.lineWidth=1;
+                ctx.beginPath();ctx.arc(p.x,p.y,7+age*175,0,TAU);ctx.stroke();
+            }
+        }
+        function tick(now) {
+            frame=0; if(off()||document.hidden) return;
+            const dt=last?Math.min((now-last)/1000,.05):.016; last=now; time+=dt;
+            const ease=1-Math.exp(-dt*10);
+            pointer.x+=(pointer.tx-pointer.x)*ease;pointer.y+=(pointer.ty-pointer.y)*ease;
+            pointer.strength+=((pointer.active?1:0)-pointer.strength)*(1-Math.exp(-dt*5));
+            draw(time);frame=requestAnimationFrame(tick);
+        }
+        function syncLoop() {
+            if(frame) cancelAnimationFrame(frame);frame=0;last=0;
+            if(!off()&&!document.hidden) frame=requestAnimationFrame(tick);else draw(time);
+        }
+        function motionState() {
+            root.classList.toggle('motion-off',off());
+            $('motion').disabled=reduced.matches;
+            $('motion').setAttribute('aria-pressed',String(off()));
+            $('motion').setAttribute('aria-label',reduced.matches?'System reduced motion active':paused?'Resume motion':'Pause motion');
+            $('motion').title=$('motion').getAttribute('aria-label');
+            $('motion-icon').setAttribute('d',off()?'M8 5l12 7-12 7Z':'M9 5v14M15 5v14');
+            if(off()) {
+                document.querySelectorAll('.magnetic').forEach(b=>b.style.transform='');
+                portrait.style.removeProperty('--px');portrait.style.removeProperty('--py');
+                document.querySelectorAll('.ripple').forEach(el=>el.remove());
+                pointer.active=false;pointer.strength=0;pulses.length=0;
+            }
+            syncLoop();
+        }
+        $('motion').onclick=()=>{paused=!paused;storage.set('dataflow-motion',paused?'off':'on');motionState();};
+        reduced.addEventListener('change',motionState);document.addEventListener('visibilitychange',syncLoop);
+        addEventListener('resize',size,{passive:true});
+        addEventListener('pointermove',e=>{
+            if(off()||!e.isPrimary||(e.pointerType==='touch'&&e.buttons===0))return;
+            pointer.tx=e.clientX;pointer.ty=e.clientY;pointer.active=true;
+        },{passive:true});
+        addEventListener('pointerdown',e=>{
+            if(off()||!e.isPrimary||e.button!==0||e.target.closest('dialog,input,textarea,select,header'))return;
+            pointer.tx=e.clientX;pointer.ty=e.clientY;pointer.active=true;
+            pulses.push({x:e.clientX,y:e.clientY,t:time});if(pulses.length>5)pulses.shift();
+        },{passive:true});
+        document.documentElement.addEventListener('pointerleave',()=>pointer.active=false);
+        addEventListener('pointerup',e=>{if(e.pointerType==='touch')pointer.active=false;},{passive:true});
+        addEventListener('pointercancel',()=>pointer.active=false,{passive:true});
+        size();motionState();render();
+    </script>
+</body>
 </html>
